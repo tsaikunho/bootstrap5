@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 目錄首頁</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── Top Navbar ──────────────────────────────── -->
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Desktop Sidebar ─────────────────────────── -->
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link active" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<!-- ── Main ────────────────────────────────────── -->
+<main class="bs-main">
+
+  <!-- Hero -->
+  <div class="rounded-3 p-4 mb-4 text-white" style="background:linear-gradient(135deg,#0d6efd,#6610f2)">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+      <i class="bi bi-bootstrap-fill" style="font-size:3.5rem;opacity:.85"></i>
+      <div>
+        <h1 class="mb-1 fw-bold fs-2">Bootstrap 5 教學講義</h1>
+        <p class="mb-0 opacity-75">完整學習 Bootstrap 5.3.9 的中文整理筆記，適合課堂教學與自學參考。</p>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <span class="badge bg-white text-primary">v 5.3.9 Latest</span>
+      <span class="badge bg-white bg-opacity-25">11 個主題</span>
+      <span class="badge bg-white bg-opacity-25">繁體中文</span>
+      <span class="badge bg-white bg-opacity-25">含實作示範</span>
+    </div>
+  </div>
+
+  <!-- What is Bootstrap 5 -->
+  <h2 class="bs-section">什麼是 Bootstrap 5？</h2>
+  <p>Bootstrap 是全球最受歡迎的前端 CSS 框架，由 Twitter 工程師於 2011 年開源。<strong>Bootstrap 5</strong>（2021 年正式發布）移除了 jQuery 依賴，改以原生 JavaScript 實作，並引入 CSS 自訂屬性（Custom Properties），讓客製化更加靈活。</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="d-flex align-items-start gap-2 p-3 border rounded-3 h-100">
+        <i class="bi bi-phone-fill text-primary fs-4 mt-1"></i>
+        <div>
+          <div class="fw-bold">Mobile First</div>
+          <small class="text-muted">從小螢幕出發，逐步擴展到大螢幕的響應式設計哲學。</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="d-flex align-items-start gap-2 p-3 border rounded-3 h-100">
+        <i class="bi bi-grid-fill text-primary fs-4 mt-1"></i>
+        <div>
+          <div class="fw-bold">Flexbox 網格</div>
+          <small class="text-muted">12 欄彈性網格系統，6 個響應式斷點，排版自由度高。</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="d-flex align-items-start gap-2 p-3 border rounded-3 h-100">
+        <i class="bi bi-puzzle-fill text-primary fs-4 mt-1"></i>
+        <div>
+          <div class="fw-bold">豐富元件</div>
+          <small class="text-muted">30+ 個即用元件：按鈕、表單、導覽列、Modal 等。</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="d-flex align-items-start gap-2 p-3 border rounded-3 h-100">
+        <i class="bi bi-wrench-adjustable-circle-fill text-primary fs-4 mt-1"></i>
+        <div>
+          <div class="fw-bold">工具類別</div>
+          <small class="text-muted">大量 Utility Class，不寫 CSS 就能快速調整樣式。</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Cards -->
+  <h2 class="bs-section">講義目錄</h2>
+  <div class="row g-3 mb-5">
+
+    <!-- 01 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="01-getting-started.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🚀</span>
+          <div>
+            <div class="fw-bold">01 · 快速開始</div>
+            <div class="text-muted small">Getting Started</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">CDN 引入方式、HTML 完整模板、Mobile-First 概念、Reboot 重置樣式。</p>
+      </a>
+    </div>
+
+    <!-- 02 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="02-grid-system.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">📐</span>
+          <div>
+            <div class="fw-bold">02 · 網格系統</div>
+            <div class="text-muted small">Grid System</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">12 欄 Flexbox 網格、6 個斷點、等寬欄、巢狀網格、row-cols 快速語法。</p>
+      </a>
+    </div>
+
+    <!-- 03 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="03-layout.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🗂️</span>
+          <div>
+            <div class="fw-bold">03 · 版面配置</div>
+            <div class="text-muted small">Layout</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">容器種類、間距 Gutters、欄位偏移 Offset、欄位排序、對齊方式。</p>
+      </a>
+    </div>
+
+    <!-- 04 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="04-typography.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">✍️</span>
+          <div>
+            <div class="fw-bold">04 · 文字排版</div>
+            <div class="text-muted small">Typography</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">標題、展示型標題、引導段落、行內元素、文字工具類別、清單。</p>
+      </a>
+    </div>
+
+    <!-- 05 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="05-colors.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🎨</span>
+          <div>
+            <div class="fw-bold">05 · 色彩系統</div>
+            <div class="text-muted small">Colors</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">語義化色彩、文字/背景/邊框顏色、CSS 變數、漸層、深色模式。</p>
+      </a>
+    </div>
+
+    <!-- 06 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="06-buttons-forms.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🔘</span>
+          <div>
+            <div class="fw-bold">06 · 按鈕與表單</div>
+            <div class="text-muted small">Buttons &amp; Forms</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">按鈕樣式、外框按鈕、表單控制項、核取、輸入群組、浮動標籤、驗證。</p>
+      </a>
+    </div>
+
+    <!-- 07 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="07-nav-components.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🧭</span>
+          <div>
+            <div class="fw-bold">07 · 導覽元件</div>
+            <div class="text-muted small">Navigation</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">響應式導覽列、Nav 標籤、Tabs/Pills、麵包屑、分頁。</p>
+      </a>
+    </div>
+
+    <!-- 08 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="08-content-components.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🃏</span>
+          <div>
+            <div class="fw-bold">08 · 內容元件</div>
+            <div class="text-muted small">Content Components</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">卡片、手風琴、清單群組、徽章、進度列、佔位符、旋轉圖示。</p>
+      </a>
+    </div>
+
+    <!-- 09 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="09-interactive.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">⚡</span>
+          <div>
+            <div class="fw-bold">09 · 互動元件</div>
+            <div class="text-muted small">Interactive</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">Modal、Offcanvas、Dropdown、Collapse、Toast、Alert、Tooltip、Popover。</p>
+      </a>
+    </div>
+
+    <!-- 10 -->
+    <div class="col-sm-6 col-xl-4">
+      <a href="10-utilities.html" class="topic-card card border-0 shadow-sm d-block p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <span class="topic-icon">🛠️</span>
+          <div>
+            <div class="fw-bold">10 · 工具類別</div>
+            <div class="text-muted small">Utilities</div>
+          </div>
+        </div>
+        <p class="text-muted small mb-0">間距、顯示、Flex、浮動、定位、尺寸、溢出、可見性等工具類別。</p>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Quick reference -->
+  <h2 class="bs-section">CDN 快速引入</h2>
+  <p>在 <code>&lt;head&gt;</code> 中引入 CSS，在 <code>&lt;/body&gt;</code> 前引入 JS Bundle（已含 Popper.js）：</p>
+<pre class="bs-code">&lt;!-- Bootstrap 5.3.9 CSS —— 放在 &lt;head&gt; 中 --&gt;
+&lt;link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"&gt;
+
+&lt;!-- Bootstrap 5.3.9 JS Bundle —— 放在 &lt;/body&gt; 前 --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"&gt;&lt;/script&gt;</pre>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>💡 提示：</strong>使用 <code>bootstrap.bundle.min.js</code> 可同時引入 Popper.js，省去額外載入的步驟，適合大多數使用情境。
+  </div>
+
+  <!-- Footer -->
+  <div class="bs-footer text-center">
+    <p>Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9</p>
+    <p>參考資料：<a href="https://getbootstrap.com/docs/5.3/" target="_blank" class="text-decoration-none">Bootstrap 官方文件</a></p>
+  </div>
+
+</main>
+
+<!-- ── Mobile Offcanvas ─────────────────────────── -->
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link active" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

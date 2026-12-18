@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 05 色彩系統</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link active" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">色彩系統</li>
+      </ol>
+    </nav>
+    <h1>🎨 色彩系統</h1>
+    <p class="lead">Bootstrap 5 的語義化色彩名稱、文字/背景/邊框顏色工具、CSS 自訂屬性與深色模式。</p>
+  </div>
+
+  <!-- ── 語義化色彩 ── -->
+  <h2 class="bs-section">語義化色彩名稱</h2>
+  <p>Bootstrap 5 定義了 9 個語義化顏色，用「意義」命名而非直接指定色值，方便統一調整主題。</p>
+
+  <div class="row g-2 mb-4">
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-primary"></div>
+      <div class="color-label">Primary</div>
+      <div class="color-class">#0d6efd</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-secondary"></div>
+      <div class="color-label">Secondary</div>
+      <div class="color-class">#6c757d</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-success"></div>
+      <div class="color-label">Success</div>
+      <div class="color-class">#198754</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-danger"></div>
+      <div class="color-label">Danger</div>
+      <div class="color-class">#dc3545</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-warning"></div>
+      <div class="color-label">Warning</div>
+      <div class="color-class">#ffc107</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-info"></div>
+      <div class="color-label">Info</div>
+      <div class="color-class">#0dcaf0</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-light border"></div>
+      <div class="color-label">Light</div>
+      <div class="color-class">#f8f9fa</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-dark"></div>
+      <div class="color-label">Dark</div>
+      <div class="color-class">#212529</div>
+    </div>
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="color-swatch bg-white border"></div>
+      <div class="color-label">White</div>
+      <div class="color-class">#ffffff</div>
+    </div>
+  </div>
+
+  <!-- ── 文字顏色 ── -->
+  <h2 class="bs-section">文字顏色（text-*）</h2>
+<pre class="bs-code">&lt;p class="text-primary"&gt;Primary 藍色&lt;/p&gt;
+&lt;p class="text-secondary"&gt;Secondary 灰色&lt;/p&gt;
+&lt;p class="text-success"&gt;Success 綠色&lt;/p&gt;
+&lt;p class="text-danger"&gt;Danger 紅色&lt;/p&gt;
+&lt;p class="text-warning"&gt;Warning 黃色&lt;/p&gt;
+&lt;p class="text-info"&gt;Info 青色&lt;/p&gt;
+&lt;p class="text-muted"&gt;Muted 淡灰（輔助說明）&lt;/p&gt;
+&lt;p class="text-white bg-dark"&gt;White 白色&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="text-primary mb-1">text-primary：Primary 藍色</p>
+    <p class="text-secondary mb-1">text-secondary：Secondary 灰色</p>
+    <p class="text-success mb-1">text-success：Success 綠色</p>
+    <p class="text-danger mb-1">text-danger：Danger 紅色</p>
+    <p class="text-warning mb-1">text-warning：Warning 黃色</p>
+    <p class="text-info mb-1">text-info：Info 青色</p>
+    <p class="text-body-secondary mb-1">text-body-secondary：次要文字（v5.3+）</p>
+    <p class="text-muted mb-0">text-muted：Muted 淡灰色（輔助說明）</p>
+  </div>
+
+  <!-- ── 背景顏色 ── -->
+  <h2 class="bs-section">背景顏色（bg-*）</h2>
+<pre class="bs-code">&lt;div class="bg-primary text-white p-2"&gt;bg-primary&lt;/div&gt;
+&lt;div class="bg-success text-white p-2"&gt;bg-success&lt;/div&gt;
+&lt;div class="bg-warning p-2"&gt;bg-warning&lt;/div&gt;
+&lt;div class="bg-light p-2"&gt;bg-light&lt;/div&gt;
+&lt;div class="bg-dark text-white p-2"&gt;bg-dark&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="d-flex flex-wrap gap-2">
+      <span class="badge bg-primary p-2">bg-primary</span>
+      <span class="badge bg-secondary p-2">bg-secondary</span>
+      <span class="badge bg-success p-2">bg-success</span>
+      <span class="badge bg-danger p-2">bg-danger</span>
+      <span class="badge bg-warning text-dark p-2">bg-warning</span>
+      <span class="badge bg-info text-dark p-2">bg-info</span>
+      <span class="badge bg-light text-dark p-2">bg-light</span>
+      <span class="badge bg-dark p-2">bg-dark</span>
+    </div>
+  </div>
+
+  <!-- ── 透明度 ── -->
+  <h2 class="bs-section">背景透明度（bg-opacity-*）</h2>
+  <p>搭配 <code>.bg-opacity-{10|25|50|75|100}</code> 控制背景色的透明度：</p>
+
+<pre class="bs-code">&lt;div class="bg-primary bg-opacity-10"&gt;10% 不透明&lt;/div&gt;
+&lt;div class="bg-primary bg-opacity-25"&gt;25% 不透明&lt;/div&gt;
+&lt;div class="bg-primary bg-opacity-50"&gt;50% 不透明&lt;/div&gt;
+&lt;div class="bg-primary bg-opacity-75"&gt;75% 不透明&lt;/div&gt;
+&lt;div class="bg-primary"&gt;100% 不透明（預設）&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="bg-primary bg-opacity-10 p-2 mb-1 rounded text-primary">10%</div>
+    <div class="bg-primary bg-opacity-25 p-2 mb-1 rounded text-primary">25%</div>
+    <div class="bg-primary bg-opacity-50 p-2 mb-1 rounded text-white">50%</div>
+    <div class="bg-primary bg-opacity-75 p-2 mb-1 rounded text-white">75%</div>
+    <div class="bg-primary p-2 mb-0 rounded text-white">100%</div>
+  </div>
+
+  <!-- ── 邊框顏色 ── -->
+  <h2 class="bs-section">邊框顏色（border-*）</h2>
+<pre class="bs-code">&lt;div class="border border-primary"&gt;Primary 藍色邊框&lt;/div&gt;
+&lt;div class="border border-success"&gt;Success 綠色邊框&lt;/div&gt;
+&lt;div class="border border-danger border-2"&gt;Danger 2px 邊框&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="d-flex flex-wrap gap-2">
+      <div class="border border-primary p-2 rounded">border-primary</div>
+      <div class="border border-success p-2 rounded">border-success</div>
+      <div class="border border-danger border-2 p-2 rounded">border-danger border-2</div>
+      <div class="border border-warning p-2 rounded">border-warning</div>
+    </div>
+  </div>
+
+  <!-- ── CSS 自訂屬性 ── -->
+  <h2 class="bs-section">CSS 自訂屬性（Custom Properties）</h2>
+  <p>Bootstrap 5 以 CSS 變數（Custom Properties）定義顏色，可輕鬆覆蓋：</p>
+
+<pre class="bs-code">/* 覆蓋 Bootstrap 預設顏色 */
+:root {
+  --bs-primary: #6610f2;        /* 改為紫色 */
+  --bs-primary-rgb: 102, 16, 242;
+  --bs-link-color: #6610f2;
+}
+
+/* 在元素上直接使用 */
+.my-element {
+  color: var(--bs-primary);
+  background: var(--bs-success-bg-subtle);
+  border: 1px solid var(--bs-primary-border-subtle);
+}</pre>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>💡 v5.3 新增的顏色變數：</strong>Bootstrap 5.3 新增了 <code>-bg-subtle</code>、<code>-text-emphasis</code>、<code>-border-subtle</code> 等變體，讓你不需要寫複雜 CSS 就能建立一致的色彩層次。
+  </div>
+
+  <!-- ── 漸層背景 ── -->
+  <h2 class="bs-section">漸層背景（bg-gradient）</h2>
+  <p>在背景色 class 後加上 <code>.bg-gradient</code>，套用預設的線性漸層：</p>
+
+<pre class="bs-code">&lt;div class="bg-primary bg-gradient text-white p-3"&gt;
+  Primary 漸層背景
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="d-flex flex-wrap gap-2">
+      <div class="bg-primary bg-gradient text-white p-3 rounded">Primary 漸層</div>
+      <div class="bg-success bg-gradient text-white p-3 rounded">Success 漸層</div>
+      <div class="bg-danger bg-gradient text-white p-3 rounded">Danger 漸層</div>
+    </div>
+  </div>
+
+  <!-- ── 深色模式 ── -->
+  <h2 class="bs-section">深色模式（Dark Mode）<span class="badge bg-info text-dark ms-2 small">v5.3 新增</span></h2>
+  <p>Bootstrap 5.3 內建深色模式支援，只需在父元素加上 <code>data-bs-theme="dark"</code> 屬性即可：</p>
+
+<pre class="bs-code">&lt;!-- 整頁深色模式 --&gt;
+&lt;html data-bs-theme="dark"&gt;...&lt;/html&gt;
+
+&lt;!-- 局部深色模式 --&gt;
+&lt;div data-bs-theme="dark" class="p-3 rounded"&gt;
+  &lt;h5&gt;深色模式區塊&lt;/h5&gt;
+  &lt;p&gt;這個區塊會自動套用深色主題。&lt;/p&gt;
+  &lt;button class="btn btn-primary"&gt;Primary 按鈕&lt;/button&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div data-bs-theme="light" class="p-3 rounded border">
+          <h6>☀️ 淺色模式（預設）</h6>
+          <p class="small">正常顯示的背景與文字。</p>
+          <button class="btn btn-primary btn-sm">Primary</button>
+          <button class="btn btn-secondary btn-sm ms-1">Secondary</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div data-bs-theme="dark" class="p-3 rounded border">
+          <h6>🌙 深色模式</h6>
+          <p class="small">data-bs-theme="dark" 自動切換。</p>
+          <button class="btn btn-primary btn-sm">Primary</button>
+          <button class="btn btn-secondary btn-sm ms-1">Secondary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS 切換深色模式 -->
+  <h3 class="bs-subsection">用 JavaScript 切換主題</h3>
+<pre class="bs-code">// 切換到深色模式
+document.documentElement.setAttribute('data-bs-theme', 'dark');
+
+// 切換到淺色模式
+document.documentElement.setAttribute('data-bs-theme', 'light');
+
+// 跟隨系統設定
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.setAttribute('data-bs-theme', prefersDark ? 'dark' : 'light');</pre>
+
+  <div class="mt-3">
+    <button class="btn btn-outline-secondary btn-sm" id="toggleTheme">
+      <i class="bi bi-moon-stars-fill me-1"></i>切換深色 / 淺色模式（示範）
+    </button>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="04-typography.html" class="btn btn-outline-secondary btn-sm">← 文字排版</a>
+    <a href="06-buttons-forms.html" class="btn btn-primary btn-sm">按鈕與表單 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link active" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('toggleTheme').addEventListener('click', function() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-bs-theme');
+    html.setAttribute('data-bs-theme', current === 'dark' ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 07 導覽元件</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link active" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">導覽元件</li>
+      </ol>
+    </nav>
+    <h1>🧭 導覽元件</h1>
+    <p class="lead">Navbar 響應式導覽列、Nav 標籤、Tabs/Pills、麵包屑與分頁元件。</p>
+  </div>
+
+  <!-- ── Navbar ── -->
+  <h2 class="bs-section">導覽列（Navbar）</h2>
+  <p><code>.navbar</code> 是 Bootstrap 最常用的元件，配合響應式折疊，可在手機上收合為漢堡選單。</p>
+
+<pre class="bs-code">&lt;nav class="navbar navbar-expand-lg bg-dark navbar-dark"&gt;
+  &lt;div class="container"&gt;
+
+    &lt;!-- 品牌名稱 --&gt;
+    &lt;a class="navbar-brand" href="#"&gt;品牌名稱&lt;/a&gt;
+
+    &lt;!-- 漢堡按鈕（lg 以下顯示） --&gt;
+    &lt;button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;!-- 可折疊的選單 --&gt;
+    &lt;div class="collapse navbar-collapse" id="navMenu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link active" href="#"&gt;首頁&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link" href="#"&gt;關於&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item dropdown"&gt;
+          &lt;a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"&gt;
+            服務
+          &lt;/a&gt;
+          &lt;ul class="dropdown-menu"&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;服務 A&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;服務 B&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+
+  <div class="bs-demo p-0 overflow-hidden">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">品牌名稱</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="demoNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">首頁</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">關於</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">服務</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">服務 A</a></li>
+                <li><a class="dropdown-item" href="#">服務 B</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">更多...</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <p class="bs-demo-label">↑ 縮小視窗到 lg 以下可看到漢堡選單</p>
+
+  <h3 class="bs-subsection">Navbar 顏色主題</h3>
+<pre class="bs-code">&lt;!-- 淺色背景 → 用 navbar-light --&gt;
+&lt;nav class="navbar navbar-light bg-light"&gt;...&lt;/nav&gt;
+
+&lt;!-- 深色背景 → 用 navbar-dark --&gt;
+&lt;nav class="navbar navbar-dark bg-dark"&gt;...&lt;/nav&gt;
+&lt;nav class="navbar navbar-dark bg-primary"&gt;...&lt;/nav&gt;</pre>
+
+  <div class="bs-demo d-flex flex-column gap-2 p-0 overflow-hidden">
+    <nav class="navbar navbar-light bg-light px-3">
+      <span class="navbar-brand">淺色 (navbar-light + bg-light)</span>
+    </nav>
+    <nav class="navbar navbar-dark bg-primary px-3">
+      <span class="navbar-brand">Primary (navbar-dark + bg-primary)</span>
+    </nav>
+    <nav class="navbar navbar-dark bg-dark px-3">
+      <span class="navbar-brand">深色 (navbar-dark + bg-dark)</span>
+    </nav>
+  </div>
+
+  <!-- ── Nav & Tabs ── -->
+  <h2 class="bs-section">Nav 標籤、Tabs 與 Pills</h2>
+
+  <h3 class="bs-subsection">① 基本 Nav</h3>
+<pre class="bs-code">&lt;ul class="nav"&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;a class="nav-link active" href="#"&gt;啟用&lt;/a&gt;
+  &lt;/li&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;a class="nav-link" href="#"&gt;連結&lt;/a&gt;
+  &lt;/li&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;a class="nav-link disabled"&gt;停用&lt;/a&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <div class="bs-demo">
+    <ul class="nav mb-3">
+      <li class="nav-item"><a class="nav-link active" href="#">啟用</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">連結一</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">連結二</a></li>
+      <li class="nav-item"><a class="nav-link disabled">停用</a></li>
+    </ul>
+  </div>
+
+  <h3 class="bs-subsection">② Tabs（可切換內容）</h3>
+<pre class="bs-code">&lt;ul class="nav nav-tabs" id="myTab" role="tablist"&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab1"&gt;
+      標籤一
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab2"&gt;
+      標籤二
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="tab-content border border-top-0 p-3"&gt;
+  &lt;div class="tab-pane fade show active" id="tab1"&gt;標籤一的內容&lt;/div&gt;
+  &lt;div class="tab-pane fade" id="tab2"&gt;標籤二的內容&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <ul class="nav nav-tabs" id="demoTab">
+      <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#dtab1">🏠 首頁</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dtab2">📋 關於</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dtab3">📞 聯絡</button>
+      </li>
+    </ul>
+    <div class="tab-content border border-top-0 p-3 rounded-bottom">
+      <div class="tab-pane fade show active" id="dtab1">
+        <strong>首頁內容：</strong>這裡是首頁的內容區域。
+      </div>
+      <div class="tab-pane fade" id="dtab2">
+        <strong>關於頁面：</strong>這裡是關於我們的內容。
+      </div>
+      <div class="tab-pane fade" id="dtab3">
+        <strong>聯絡頁面：</strong>您可以透過以下方式聯絡我們。
+      </div>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">③ Pills</h3>
+<pre class="bs-code">&lt;ul class="nav nav-pills"&gt;
+  &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Active&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;連結&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <div class="bs-demo">
+    <ul class="nav nav-pills">
+      <li class="nav-item"><a class="nav-link active" href="#">Active</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">連結一</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">連結二</a></li>
+      <li class="nav-item"><a class="nav-link disabled">停用</a></li>
+    </ul>
+  </div>
+
+  <!-- ── Breadcrumb ── -->
+  <h2 class="bs-section">麵包屑（Breadcrumb）</h2>
+<pre class="bs-code">&lt;nav aria-label="breadcrumb"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;首頁&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;商品分類&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item active"&gt;商品詳細&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</pre>
+  <div class="bs-demo">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">首頁</a></li>
+        <li class="breadcrumb-item"><a href="#">商品分類</a></li>
+        <li class="breadcrumb-item"><a href="#">3C 電器</a></li>
+        <li class="breadcrumb-item active">筆記型電腦</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ── Pagination ── -->
+  <h2 class="bs-section">分頁（Pagination）</h2>
+<pre class="bs-code">&lt;nav aria-label="分頁"&gt;
+  &lt;ul class="pagination"&gt;
+    &lt;li class="page-item disabled"&gt;
+      &lt;a class="page-link"&gt;上一頁&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="page-item active"&gt;
+      &lt;a class="page-link" href="#"&gt;1&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;
+      &lt;a class="page-link" href="#"&gt;下一頁&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+  <div class="bs-demo">
+    <nav>
+      <ul class="pagination mb-2">
+        <li class="page-item disabled"><a class="page-link">上一頁</a></li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">4</a></li>
+        <li class="page-item"><a class="page-link" href="#">下一頁</a></li>
+      </ul>
+    </nav>
+    <p class="small text-muted mb-1">尺寸變體：</p>
+    <nav>
+      <ul class="pagination pagination-lg mb-2">
+        <li class="page-item"><a class="page-link" href="#">1</a></li>
+        <li class="page-item active"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+      </ul>
+    </nav>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        <li class="page-item"><a class="page-link" href="#">1</a></li>
+        <li class="page-item active"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="06-buttons-forms.html" class="btn btn-outline-secondary btn-sm">← 按鈕與表單</a>
+    <a href="08-content-components.html" class="btn btn-primary btn-sm">內容元件 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link active" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

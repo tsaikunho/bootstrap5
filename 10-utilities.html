@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 10 工具類別</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link active" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">工具類別</li>
+      </ol>
+    </nav>
+    <h1>🛠️ 工具類別</h1>
+    <p class="lead">間距、顯示、彈性盒子、定位、尺寸、溢出與可見性 — 不寫 CSS 就能完成大部分樣式調整。</p>
+  </div>
+
+  <div class="bs-callout bs-callout-tip">
+    <strong>✅ 工具類別命名規則：</strong><br>
+    大部分工具類別支援響應式前綴：<code>.{property}-{breakpoint}-{value}</code><br>
+    例如：<code>.d-none</code>（全尺寸隱藏），<code>.d-md-block</code>（md 以上顯示 block）
+  </div>
+
+  <!-- ── 間距 ── -->
+  <h2 class="bs-section">間距（Spacing）— m-* 和 p-*</h2>
+  <p>使用 <code>m</code>（margin）和 <code>p</code>（padding）工具類別快速設定間距。</p>
+
+  <table class="table table-bordered prop-table">
+    <thead class="table-dark">
+      <tr><th>前綴</th><th>說明</th><th>前綴</th><th>說明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>m-{n}</code></td><td>所有方向 margin</td><td><code>p-{n}</code></td><td>所有方向 padding</td></tr>
+      <tr><td><code>mt-{n}</code></td><td>margin-top</td><td><code>pt-{n}</code></td><td>padding-top</td></tr>
+      <tr><td><code>mb-{n}</code></td><td>margin-bottom</td><td><code>pb-{n}</code></td><td>padding-bottom</td></tr>
+      <tr><td><code>ms-{n}</code></td><td>margin-start（左）</td><td><code>ps-{n}</code></td><td>padding-start（左）</td></tr>
+      <tr><td><code>me-{n}</code></td><td>margin-end（右）</td><td><code>pe-{n}</code></td><td>padding-end（右）</td></tr>
+      <tr><td><code>mx-{n}</code></td><td>左右 margin</td><td><code>px-{n}</code></td><td>左右 padding</td></tr>
+      <tr><td><code>my-{n}</code></td><td>上下 margin</td><td><code>py-{n}</code></td><td>上下 padding</td></tr>
+      <tr><td><code>mx-auto</code></td><td>水平置中</td><td><code>m-0</code></td><td>移除 margin</td></tr>
+    </tbody>
+  </table>
+
+  <p>數值 <code>{n}</code> 為 <code>0</code>~<code>5</code>，對應間距為：</p>
+  <table class="table table-sm table-bordered prop-table">
+    <thead><tr><th>n</th><th>rem</th><th>px（基準 16px）</th></tr></thead>
+    <tbody>
+      <tr><td><code>0</code></td><td>0</td><td>0px</td></tr>
+      <tr><td><code>1</code></td><td>0.25rem</td><td>4px</td></tr>
+      <tr><td><code>2</code></td><td>0.5rem</td><td>8px</td></tr>
+      <tr><td><code>3</code></td><td>1rem</td><td>16px</td></tr>
+      <tr><td><code>4</code></td><td>1.5rem</td><td>24px</td></tr>
+      <tr><td><code>5</code></td><td>3rem</td><td>48px</td></tr>
+    </tbody>
+  </table>
+
+<pre class="bs-code">&lt;div class="mt-3 mb-5 mx-auto p-4" style="max-width:300px"&gt;
+  &lt;!-- mt-3：上方 margin 1rem --&gt;
+  &lt;!-- mb-5：下方 margin 3rem --&gt;
+  &lt;!-- mx-auto：左右 auto 置中 --&gt;
+  &lt;!-- p-4：所有方向 padding 1.5rem --&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div style="background:#e9ecef; padding:0.5rem">
+      <div class="bg-primary text-white m-3 p-3 d-inline-block rounded small">
+        m-3 p-3
+      </div>
+      <div class="bg-success text-white mt-2 mb-2 ms-5 p-2 d-inline-block rounded small">
+        mt-2 mb-2 ms-5 p-2
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 顯示 ── -->
+  <h2 class="bs-section">顯示方式（Display）— d-*</h2>
+
+  <table class="table table-bordered prop-table">
+    <thead><tr><th>Class</th><th>CSS 效果</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td><code>d-none</code></td><td>display: none</td><td>隱藏</td></tr>
+      <tr><td><code>d-block</code></td><td>display: block</td><td>區塊</td></tr>
+      <tr><td><code>d-inline</code></td><td>display: inline</td><td>行內</td></tr>
+      <tr><td><code>d-inline-block</code></td><td>display: inline-block</td><td>行內區塊</td></tr>
+      <tr><td><code>d-flex</code></td><td>display: flex</td><td>Flexbox</td></tr>
+      <tr><td><code>d-inline-flex</code></td><td>display: inline-flex</td><td>行內 Flex</td></tr>
+      <tr><td><code>d-grid</code></td><td>display: grid</td><td>Grid</td></tr>
+      <tr><td><code>d-table</code></td><td>display: table</td><td>表格</td></tr>
+    </tbody>
+  </table>
+
+<pre class="bs-code">&lt;!-- 響應式顯示控制 --&gt;
+&lt;div class="d-none d-md-block"&gt;
+  只在 md 以上顯示
+&lt;/div&gt;
+
+&lt;div class="d-block d-lg-none"&gt;
+  只在 lg 以下顯示（手機/平板）
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="d-none d-md-block alert alert-info mb-2">👁️ 只在 md（≥768px）以上顯示</div>
+    <div class="d-block d-md-none alert alert-warning mb-0">📱 只在 md 以下顯示</div>
+  </div>
+
+  <!-- ── Flex ── -->
+  <h2 class="bs-section">彈性盒子工具（Flexbox）</h2>
+  <p>Flex 工具類別讓你不用寫 CSS 就能控制 Flexbox 佈局。</p>
+
+  <h3 class="bs-subsection">方向與換行</h3>
+<pre class="bs-code">&lt;div class="d-flex flex-row"&gt;水平排列（預設）&lt;/div&gt;
+&lt;div class="d-flex flex-column"&gt;垂直排列&lt;/div&gt;
+&lt;div class="d-flex flex-wrap"&gt;允許換行&lt;/div&gt;
+&lt;div class="d-flex flex-nowrap"&gt;不換行&lt;/div&gt;</pre>
+
+  <h3 class="bs-subsection">主軸對齊（justify-content-*）</h3>
+  <div class="bs-demo">
+    <p class="small text-muted mb-1">justify-content-start</p>
+    <div class="d-flex justify-content-start gap-1 mb-2 p-2 border rounded">
+      <div class="bg-primary text-white px-3 py-1 rounded small">A</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">B</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">C</div>
+    </div>
+    <p class="small text-muted mb-1">justify-content-center</p>
+    <div class="d-flex justify-content-center gap-1 mb-2 p-2 border rounded">
+      <div class="bg-primary text-white px-3 py-1 rounded small">A</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">B</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">C</div>
+    </div>
+    <p class="small text-muted mb-1">justify-content-between</p>
+    <div class="d-flex justify-content-between gap-1 mb-0 p-2 border rounded">
+      <div class="bg-primary text-white px-3 py-1 rounded small">A</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">B</div>
+      <div class="bg-primary text-white px-3 py-1 rounded small">C</div>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">交叉軸對齊（align-items-*）</h3>
+<pre class="bs-code">&lt;div class="d-flex align-items-start"&gt;靠上&lt;/div&gt;
+&lt;div class="d-flex align-items-center"&gt;置中（最常用）&lt;/div&gt;
+&lt;div class="d-flex align-items-end"&gt;靠下&lt;/div&gt;
+&lt;div class="d-flex align-items-stretch"&gt;拉伸（預設）&lt;/div&gt;</pre>
+
+  <h3 class="bs-subsection">彈性縮放</h3>
+<pre class="bs-code">&lt;div class="d-flex"&gt;
+  &lt;div class="flex-grow-1"&gt;這個會填滿剩餘空間&lt;/div&gt;
+  &lt;div&gt;固定寬度&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="d-flex gap-2"&gt;  &lt;!-- gap-2：子元素間距 0.5rem --&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="d-flex gap-2 mb-2">
+      <div class="flex-grow-1 bg-primary text-white p-2 rounded small">flex-grow-1（填滿）</div>
+      <div class="bg-secondary text-white p-2 rounded small">固定</div>
+    </div>
+    <div class="d-flex flex-column gap-2">
+      <div class="bg-info text-dark p-2 rounded small">垂直項目一</div>
+      <div class="bg-info text-dark p-2 rounded small">垂直項目二</div>
+    </div>
+  </div>
+
+  <!-- ── Position ── -->
+  <h2 class="bs-section">定位（Position）</h2>
+
+<pre class="bs-code">&lt;div class="position-static"&gt;預設&lt;/div&gt;
+&lt;div class="position-relative"&gt;相對定位&lt;/div&gt;
+&lt;div class="position-absolute"&gt;絕對定位&lt;/div&gt;
+&lt;div class="position-fixed"&gt;固定定位&lt;/div&gt;
+&lt;div class="position-sticky"&gt;黏性定位&lt;/div&gt;
+
+&lt;!-- 配合定位工具 --&gt;
+&lt;div class="position-relative p-3"&gt;
+  &lt;span class="position-absolute top-0 start-100 translate-middle badge bg-danger"&gt;
+    99+
+  &lt;/span&gt;
+  通知按鈕
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="position-relative d-inline-block">
+      <button class="btn btn-primary">通知</button>
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        99+
+      </span>
+    </div>
+    <span class="ms-5 text-muted small">← 使用 position-absolute + top-0 + start-100 + translate-middle</span>
+  </div>
+
+  <!-- ── Sizing ── -->
+  <h2 class="bs-section">尺寸（Sizing）</h2>
+
+  <table class="table table-bordered prop-table">
+    <thead><tr><th>Class</th><th>CSS</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td><code>w-25</code></td><td>width: 25%</td><td>寬度 25%</td></tr>
+      <tr><td><code>w-50</code></td><td>width: 50%</td><td>寬度 50%</td></tr>
+      <tr><td><code>w-75</code></td><td>width: 75%</td><td>寬度 75%</td></tr>
+      <tr><td><code>w-100</code></td><td>width: 100%</td><td>全寬</td></tr>
+      <tr><td><code>w-auto</code></td><td>width: auto</td><td>自動寬度</td></tr>
+      <tr><td><code>h-25/50/75/100</code></td><td>height: 25%…</td><td>高度百分比</td></tr>
+      <tr><td><code>mw-100</code></td><td>max-width: 100%</td><td>最大寬度 100%</td></tr>
+      <tr><td><code>vw-100</code></td><td>width: 100vw</td><td>視窗寬度</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-demo">
+    <div class="w-25 bg-primary text-white text-center py-1 rounded mb-1 small">w-25</div>
+    <div class="w-50 bg-success text-white text-center py-1 rounded mb-1 small">w-50</div>
+    <div class="w-75 bg-warning text-dark text-center py-1 rounded mb-1 small">w-75</div>
+    <div class="w-100 bg-danger text-white text-center py-1 rounded small">w-100</div>
+  </div>
+
+  <!-- ── Border ── -->
+  <h2 class="bs-section">邊框工具</h2>
+<pre class="bs-code">&lt;span class="border"&gt;&lt;/span&gt;         &lt;!-- 四邊框 --&gt;
+&lt;span class="border-top"&gt;&lt;/span&gt;     &lt;!-- 上框 --&gt;
+&lt;span class="border-0"&gt;&lt;/span&gt;       &lt;!-- 移除框線 --&gt;
+&lt;span class="border border-2"&gt;&lt;/span&gt; &lt;!-- 2px 寬 --&gt;
+&lt;span class="rounded"&gt;&lt;/span&gt;        &lt;!-- 圓角 --&gt;
+&lt;span class="rounded-circle"&gt;&lt;/span&gt; &lt;!-- 圓形 --&gt;
+&lt;span class="rounded-pill"&gt;&lt;/span&gt;  &lt;!-- 膠囊形 --&gt;</pre>
+
+  <div class="bs-demo d-flex flex-wrap align-items-center gap-3">
+    <div class="border p-3">border</div>
+    <div class="border border-primary border-2 p-3">border-2</div>
+    <div class="border rounded p-3">rounded</div>
+    <div class="border rounded-3 p-3">rounded-3</div>
+    <div class="bg-primary rounded-circle" style="width:60px;height:60px"></div>
+    <div class="bg-success text-white rounded-pill px-4 py-2">rounded-pill</div>
+  </div>
+
+  <!-- ── Overflow ── -->
+  <h2 class="bs-section">溢出（Overflow）與可見性</h2>
+<pre class="bs-code">&lt;div class="overflow-auto"&gt;滾動條（內容超出時）&lt;/div&gt;
+&lt;div class="overflow-hidden"&gt;隱藏超出部分&lt;/div&gt;
+&lt;div class="overflow-scroll"&gt;永遠顯示滾動條&lt;/div&gt;
+&lt;div class="overflow-x-auto"&gt;只水平滾動&lt;/div&gt;
+
+&lt;!-- 可見性（保留排版空間） --&gt;
+&lt;div class="visible"&gt;可見（預設）&lt;/div&gt;
+&lt;div class="invisible"&gt;不可見（但仍佔位置）&lt;/div&gt;
+
+&lt;!-- 完全隱藏但螢幕閱讀器可讀 --&gt;
+&lt;div class="visually-hidden"&gt;無障礙隱藏文字&lt;/div&gt;</pre>
+
+  <!-- ── 其他常用工具 ── -->
+  <h2 class="bs-section">其他常用工具</h2>
+
+  <table class="table table-bordered prop-table">
+    <thead class="table-dark"><tr><th>Class</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td><code>shadow</code></td><td>陰影效果</td></tr>
+      <tr><td><code>shadow-sm</code></td><td>小陰影</td></tr>
+      <tr><td><code>shadow-lg</code></td><td>大陰影</td></tr>
+      <tr><td><code>shadow-none</code></td><td>移除陰影</td></tr>
+      <tr><td><code>opacity-{0|25|50|75|100}</code></td><td>透明度</td></tr>
+      <tr><td><code>user-select-none</code></td><td>禁止文字選取</td></tr>
+      <tr><td><code>pe-none</code></td><td>pointer-events: none（禁止互動）</td></tr>
+      <tr><td><code>cursor-pointer</code></td><td>指標游標（v5.3+）</td></tr>
+      <tr><td><code>float-start / float-end</code></td><td>浮動靠左 / 靠右</td></tr>
+      <tr><td><code>clearfix</code></td><td>清除浮動</td></tr>
+      <tr><td><code>text-truncate</code></td><td>文字超出省略（…）</td></tr>
+      <tr><td><code>stretched-link</code></td><td>連結點擊範圍延伸到父容器</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-demo">
+    <div class="d-flex flex-wrap gap-3">
+      <div class="card shadow-sm p-3">shadow-sm</div>
+      <div class="card shadow p-3">shadow</div>
+      <div class="card shadow-lg p-3">shadow-lg</div>
+    </div>
+    <div class="mt-3">
+      <span class="opacity-100 bg-primary text-white px-3 py-1 rounded me-2 small">opacity-100</span>
+      <span class="opacity-75 bg-primary text-white px-3 py-1 rounded me-2 small">opacity-75</span>
+      <span class="opacity-50 bg-primary text-white px-3 py-1 rounded me-2 small">opacity-50</span>
+      <span class="opacity-25 bg-primary text-white px-3 py-1 rounded small">opacity-25</span>
+    </div>
+  </div>
+
+  <!-- 總結 -->
+  <h2 class="bs-section">學習要點總結</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card border-0 bg-light h-100">
+        <div class="card-body">
+          <h6 class="card-title text-primary"><i class="bi bi-lightbulb-fill me-1"></i>記住命名規則</h6>
+          <ul class="mb-0 small">
+            <li>間距：<code>m/p + t/b/s/e/x/y + 0~5</code></li>
+            <li>顯示：<code>d-{none|block|flex}</code></li>
+            <li>Flex：<code>justify-content-{...}</code> <code>align-items-{...}</code></li>
+            <li>尺寸：<code>w-{25|50|75|100|auto}</code></li>
+            <li>圓角：<code>rounded / rounded-{pill|circle|N}</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card border-0 bg-light h-100">
+        <div class="card-body">
+          <h6 class="card-title text-success"><i class="bi bi-check-circle-fill me-1"></i>響應式前綴</h6>
+          <p class="small mb-2">大部分工具類別都可加斷點前綴：</p>
+          <ul class="mb-0 small">
+            <li><code>.d-none .d-md-block</code> → md 以上顯示</li>
+            <li><code>.text-center .text-lg-start</code> → lg 以上靠左</li>
+            <li><code>.w-100 .w-md-auto</code> → md 以上自動寬</li>
+            <li><code>.p-2 .p-lg-5</code> → lg 以上加大間距</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="09-interactive.html" class="btn btn-outline-secondary btn-sm">← 互動元件</a>
+    <a href="index.html" class="btn btn-primary btn-sm">回到目錄 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9<br>
+    <small>完整學習請參考 <a href="https://getbootstrap.com/docs/5.3/" target="_blank">Bootstrap 官方文件</a></small>
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link active" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

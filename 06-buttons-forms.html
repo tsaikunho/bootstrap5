@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 06 按鈕與表單</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link active" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">按鈕與表單</li>
+      </ol>
+    </nav>
+    <h1>🔘 按鈕與表單</h1>
+    <p class="lead">按鈕樣式、按鈕群組，以及各種表單控制項、浮動標籤與表單驗證。</p>
+  </div>
+
+  <!-- ═══════════ BUTTONS ═══════════ -->
+  <h2 class="bs-section">按鈕（Buttons）</h2>
+
+  <h3 class="bs-subsection">① 實心按鈕</h3>
+  <p>使用 <code>.btn</code> + <code>.btn-{color}</code>：</p>
+<pre class="bs-code">&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;
+&lt;button class="btn btn-warning"&gt;Warning&lt;/button&gt;
+&lt;button class="btn btn-info"&gt;Info&lt;/button&gt;
+&lt;button class="btn btn-light"&gt;Light&lt;/button&gt;
+&lt;button class="btn btn-dark"&gt;Dark&lt;/button&gt;</pre>
+  <div class="bs-demo d-flex flex-wrap gap-2">
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-secondary">Secondary</button>
+    <button class="btn btn-success">Success</button>
+    <button class="btn btn-danger">Danger</button>
+    <button class="btn btn-warning">Warning</button>
+    <button class="btn btn-info">Info</button>
+    <button class="btn btn-light">Light</button>
+    <button class="btn btn-dark">Dark</button>
+  </div>
+
+  <h3 class="bs-subsection">② 外框按鈕</h3>
+<pre class="bs-code">&lt;button class="btn btn-outline-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline-secondary"&gt;Secondary&lt;/button&gt;
+&lt;!-- 其他顏色同理 --&gt;</pre>
+  <div class="bs-demo d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-primary">Primary</button>
+    <button class="btn btn-outline-secondary">Secondary</button>
+    <button class="btn btn-outline-success">Success</button>
+    <button class="btn btn-outline-danger">Danger</button>
+    <button class="btn btn-outline-warning">Warning</button>
+    <button class="btn btn-outline-info">Info</button>
+    <button class="btn btn-outline-dark">Dark</button>
+  </div>
+
+  <h3 class="bs-subsection">③ 按鈕尺寸</h3>
+<pre class="bs-code">&lt;button class="btn btn-primary btn-lg"&gt;大型按鈕&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;預設大小&lt;/button&gt;
+&lt;button class="btn btn-primary btn-sm"&gt;小型按鈕&lt;/button&gt;</pre>
+  <div class="bs-demo d-flex flex-wrap align-items-center gap-2">
+    <button class="btn btn-primary btn-lg">btn-lg</button>
+    <button class="btn btn-primary">預設</button>
+    <button class="btn btn-primary btn-sm">btn-sm</button>
+  </div>
+
+  <h3 class="bs-subsection">④ 按鈕狀態與其他</h3>
+<pre class="bs-code">&lt;button class="btn btn-primary" disabled&gt;停用狀態&lt;/button&gt;
+&lt;button class="btn btn-primary active"&gt;Active 狀態&lt;/button&gt;
+&lt;button class="btn btn-primary w-100"&gt;全寬按鈕&lt;/button&gt;
+
+&lt;!-- 連結樣式按鈕 --&gt;
+&lt;a href="#" class="btn btn-primary" role="button"&gt;連結按鈕&lt;/a&gt;</pre>
+  <div class="bs-demo d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" disabled>停用</button>
+    <button class="btn btn-primary active">Active</button>
+    <button class="btn btn-link">Link 按鈕</button>
+  </div>
+
+  <h3 class="bs-subsection">⑤ 按鈕群組</h3>
+<pre class="bs-code">&lt;div class="btn-group"&gt;
+  &lt;button class="btn btn-outline-primary"&gt;左&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary"&gt;中&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary"&gt;右&lt;/button&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo d-flex flex-wrap gap-3">
+    <div class="btn-group">
+      <button class="btn btn-outline-primary">左</button>
+      <button class="btn btn-outline-primary">中</button>
+      <button class="btn btn-outline-primary">右</button>
+    </div>
+    <div class="btn-group btn-group-sm">
+      <button class="btn btn-secondary">小群組 1</button>
+      <button class="btn btn-secondary">小群組 2</button>
+      <button class="btn btn-secondary">小群組 3</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ FORMS ═══════════ -->
+  <h2 class="bs-section">表單（Forms）</h2>
+
+  <h3 class="bs-subsection">① 文字輸入框</h3>
+<pre class="bs-code">&lt;div class="mb-3"&gt;
+  &lt;label for="email" class="form-label"&gt;電子信箱&lt;/label&gt;
+  &lt;input type="email" class="form-control" id="email" placeholder="name@example.com"&gt;
+  &lt;div class="form-text"&gt;輔助說明文字。&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="mb-3">
+      <label for="demoEmail" class="form-label">電子信箱</label>
+      <input type="email" class="form-control" id="demoEmail" placeholder="name@example.com">
+      <div class="form-text">我們不會分享您的信箱地址。</div>
+    </div>
+    <div class="mb-3">
+      <label for="demoText" class="form-label">姓名</label>
+      <input type="text" class="form-control" id="demoText" placeholder="請輸入姓名">
+    </div>
+    <div class="mb-0">
+      <label for="demoTextarea" class="form-label">留言</label>
+      <textarea class="form-control" id="demoTextarea" rows="3" placeholder="請輸入留言"></textarea>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">② 下拉選單</h3>
+<pre class="bs-code">&lt;select class="form-select"&gt;
+  &lt;option selected&gt;請選擇...&lt;/option&gt;
+  &lt;option value="1"&gt;選項一&lt;/option&gt;
+  &lt;option value="2"&gt;選項二&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- 多選 --&gt;
+&lt;select class="form-select" multiple&gt;...&lt;/select&gt;</pre>
+  <div class="bs-demo">
+    <select class="form-select mb-3">
+      <option selected>請選擇縣市...</option>
+      <option>台北市</option>
+      <option>新北市</option>
+      <option>台中市</option>
+      <option>高雄市</option>
+    </select>
+  </div>
+
+  <h3 class="bs-subsection">③ 核取方塊與單選按鈕</h3>
+<pre class="bs-code">&lt;!-- Checkbox --&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="checkbox" id="check1"&gt;
+  &lt;label class="form-check-label" for="check1"&gt;記住我&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Radio --&gt;
+&lt;div class="form-check"&gt;
+  &lt;input class="form-check-input" type="radio" name="gender" id="male"&gt;
+  &lt;label class="form-check-label" for="male"&gt;男性&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- Switch --&gt;
+&lt;div class="form-check form-switch"&gt;
+  &lt;input class="form-check-input" type="checkbox" role="switch" id="switch1"&gt;
+  &lt;label class="form-check-label" for="switch1"&gt;開啟通知&lt;/label&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" id="demoCheck1" checked>
+      <label class="form-check-label" for="demoCheck1">記住我的帳號</label>
+    </div>
+    <div class="form-check form-check-inline mb-2">
+      <input class="form-check-input" type="radio" name="demoRadio" id="demoR1" checked>
+      <label class="form-check-label" for="demoR1">男性</label>
+    </div>
+    <div class="form-check form-check-inline mb-2">
+      <input class="form-check-input" type="radio" name="demoRadio" id="demoR2">
+      <label class="form-check-label" for="demoR2">女性</label>
+    </div>
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" role="switch" id="demoSwitch" checked>
+      <label class="form-check-label" for="demoSwitch">開啟推播通知</label>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">④ 輸入群組（Input Group）</h3>
+<pre class="bs-code">&lt;div class="input-group mb-3"&gt;
+  &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+  &lt;input type="text" class="form-control" placeholder="使用者名稱"&gt;
+&lt;/div&gt;
+
+&lt;div class="input-group"&gt;
+  &lt;input type="number" class="form-control"&gt;
+  &lt;span class="input-group-text"&gt;元&lt;/span&gt;
+  &lt;button class="btn btn-primary"&gt;送出&lt;/button&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="input-group mb-3">
+      <span class="input-group-text">@</span>
+      <input type="text" class="form-control" placeholder="使用者名稱">
+    </div>
+    <div class="input-group mb-3">
+      <input type="number" class="form-control" placeholder="金額">
+      <span class="input-group-text">元</span>
+    </div>
+    <div class="input-group">
+      <input type="text" class="form-control" placeholder="搜尋...">
+      <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">⑤ 浮動標籤（Floating Labels）</h3>
+<pre class="bs-code">&lt;div class="form-floating mb-3"&gt;
+  &lt;input type="email" class="form-control" id="floatEmail" placeholder="x"&gt;
+  &lt;label for="floatEmail"&gt;電子信箱&lt;/label&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="form-floating mb-3">
+      <input type="email" class="form-control" id="floatEmail" placeholder="x">
+      <label for="floatEmail">電子信箱</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" class="form-control" id="floatPass" placeholder="x">
+      <label for="floatPass">密碼</label>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">⑥ 表單驗證</h3>
+<pre class="bs-code">&lt;input class="form-control is-valid"&gt;   &lt;!-- 通過驗證 --&gt;
+&lt;div class="valid-feedback"&gt;輸入正確！&lt;/div&gt;
+
+&lt;input class="form-control is-invalid"&gt; &lt;!-- 驗證失敗 --&gt;
+&lt;div class="invalid-feedback"&gt;請輸入有效的電子信箱。&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="mb-3">
+      <label class="form-label">電子信箱（通過）</label>
+      <input type="email" class="form-control is-valid" value="user@example.com">
+      <div class="valid-feedback">電子信箱格式正確！</div>
+    </div>
+    <div class="mb-0">
+      <label class="form-label">密碼（失敗）</label>
+      <input type="password" class="form-control is-invalid" value="123">
+      <div class="invalid-feedback">密碼長度至少需要 8 個字元。</div>
+    </div>
+  </div>
+
+  <!-- ── 表單版面 ── -->
+  <h2 class="bs-section">表單版面配置</h2>
+  <h3 class="bs-subsection">水平表單</h3>
+<pre class="bs-code">&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-2 col-form-label"&gt;電子信箱&lt;/label&gt;
+  &lt;div class="col-sm-10"&gt;
+    &lt;input type="email" class="form-control"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="row mb-3">
+      <label class="col-sm-2 col-form-label">電子信箱</label>
+      <div class="col-sm-10">
+        <input type="email" class="form-control" placeholder="name@example.com">
+      </div>
+    </div>
+    <div class="row">
+      <label class="col-sm-2 col-form-label">密碼</label>
+      <div class="col-sm-10">
+        <input type="password" class="form-control">
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="05-colors.html" class="btn btn-outline-secondary btn-sm">← 色彩系統</a>
+    <a href="07-nav-components.html" class="btn btn-primary btn-sm">導覽元件 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link active" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

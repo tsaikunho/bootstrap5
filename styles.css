@@ -1,0 +1,232 @@
+/* ===================================================
+   Bootstrap 5 講義 — 共用樣式
+   課程：前端網頁排版編輯
+   工具：Bootstrap 5.3.9
+   =================================================== */
+
+:root {
+  --bs-sidebar-width: 230px;
+  --bs-topbar-height: 56px;
+}
+
+body { font-size: 0.9375rem; color: #212529; }
+
+/* ── Sidebar ─────────────────────────────────────── */
+.bs-sidebar {
+  width: var(--bs-sidebar-width);
+  position: fixed;
+  top: var(--bs-topbar-height);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  background: #1a1d20;
+  padding: 0.75rem 0 2rem;
+  z-index: 999;
+  border-right: 1px solid #2d3238;
+  scrollbar-width: thin;
+  scrollbar-color: #343a40 transparent;
+}
+
+.bs-sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 1.1rem 1rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px solid #2d3238;
+  margin-bottom: 0.5rem;
+}
+.bs-sidebar-brand:hover { color: #fff; }
+
+.bs-sidebar-category {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6c757d;
+  padding: 0.9rem 1.1rem 0.25rem;
+  font-weight: 700;
+}
+
+.bs-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.83rem;
+  padding: 0.28rem 1.1rem;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+}
+.bs-sidebar-link:hover  { color: #fff; background: rgba(255,255,255,0.05); }
+.bs-sidebar-link.active { color: #0d6efd; font-weight: 600; border-left-color: #0d6efd; background: rgba(13,110,253,0.08); }
+.bs-sidebar-link i { font-size: 0.88rem; width: 1rem; text-align: center; flex-shrink: 0; }
+
+/* ── Main content ────────────────────────────────── */
+.bs-main {
+  margin-left: var(--bs-sidebar-width);
+  padding: 2rem 2.5rem 3.5rem;
+  min-height: calc(100vh - var(--bs-topbar-height));
+  max-width: 1100px;
+}
+
+@media (max-width: 991.98px) {
+  .bs-sidebar { display: none !important; }
+  .bs-main { margin-left: 0; padding: 1.5rem 1rem 2.5rem; max-width: 100%; }
+}
+
+/* ── Page header ─────────────────────────────────── */
+.bs-page-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 2.25rem;
+}
+.bs-page-header h1 { font-size: 1.9rem; font-weight: 700; }
+.bs-page-header .lead { color: #6c757d; font-size: 1.03rem; }
+
+/* ── Section headings ────────────────────────────── */
+h2.bs-section {
+  font-size: 1.35rem;
+  font-weight: 600;
+  border-bottom: 2px solid #0d6efd;
+  padding-bottom: 0.35rem;
+  margin: 2.5rem 0 1.1rem;
+  scroll-margin-top: 70px;
+}
+h3.bs-subsection {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.6rem 0 0.65rem;
+  color: #343a40;
+}
+
+/* ── Code blocks ─────────────────────────────────── */
+.bs-code {
+  background: #1e2030;
+  color: #c8d3f5;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.84rem;
+  font-family: 'Consolas', 'SFMono-Regular', 'Courier New', monospace;
+  overflow-x: auto;
+  margin: 0.6rem 0 1.25rem;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+:not(pre) > code {
+  background: #f1f3f5;
+  color: #d63384;
+  padding: 0.1em 0.4em;
+  border-radius: 0.2rem;
+  font-size: 0.875em;
+  font-family: 'Consolas', 'SFMono-Regular', monospace;
+}
+
+/* ── Demo area ───────────────────────────────────── */
+.bs-demo {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  margin-bottom: 0.25rem;
+}
+.bs-demo-label {
+  font-size: 0.72rem;
+  color: #adb5bd;
+  text-align: right;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+/* ── Callout boxes ───────────────────────────────── */
+.bs-callout {
+  padding: 0.8rem 1rem 0.8rem 1.1rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  margin: 0.9rem 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.bs-callout-note   { background: #cfe2ff; border-left: 4px solid #0d6efd; }
+.bs-callout-tip    { background: #d1e7dd; border-left: 4px solid #198754; }
+.bs-callout-warn   { background: #fff3cd; border-left: 4px solid #ffc107; }
+.bs-callout-info   { background: #cff4fc; border-left: 4px solid #0dcaf0; }
+.bs-callout strong { font-weight: 700; }
+
+/* ── Grid demo cells ─────────────────────────────── */
+.demo-cell {
+  background: rgba(13,110,253,0.1);
+  border: 1px solid rgba(13,110,253,0.3);
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #0a58ca;
+  font-family: 'Consolas', monospace;
+  margin-bottom: 0.5rem;
+}
+.demo-cell-alt {
+  background: rgba(108,117,125,0.12);
+  border-color: rgba(108,117,125,0.35);
+  color: #495057;
+}
+
+/* ── Color swatches ──────────────────────────────── */
+.color-swatch    { height: 56px; border-radius: 0.4rem; margin-bottom: 0.4rem; }
+.color-label     { font-size: 0.78rem; font-weight: 600; }
+.color-class     { font-size: 0.69rem; color: #6c757d; font-family: monospace; }
+
+/* ── Tables ──────────────────────────────────────── */
+.prop-table th   { background: #f8f9fa; font-size: 0.84rem; white-space: nowrap; }
+.prop-table td   { font-size: 0.84rem; }
+.prop-table code { font-size: 0.82rem; white-space: nowrap; }
+
+/* ── Version badge ───────────────────────────────── */
+.bs-version {
+  font-size: 0.63rem;
+  background: #0d6efd;
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ── Prev / Next navigation ──────────────────────── */
+.bs-prev-next {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+.bs-footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #dee2e6;
+  color: #6c757d;
+  font-size: 0.82rem;
+}
+
+/* ── Utilities spacing demo ──────────────────────── */
+.sp-block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-family: monospace;
+  font-weight: 600;
+}
+.sp-outer { background: rgba(13,110,253,0.12); border: 1px dashed rgba(13,110,253,0.3); }
+.sp-inner { background: #0d6efd; color: #fff; }
+
+/* ── Index page cards ────────────────────────────── */
+.topic-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+.topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important; color: inherit; }
+.topic-icon { font-size: 2rem; }

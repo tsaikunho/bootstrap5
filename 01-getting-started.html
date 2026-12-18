@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 01 快速開始</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link active" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">快速開始</li>
+      </ol>
+    </nav>
+    <h1>🚀 快速開始</h1>
+    <p class="lead">透過 CDN 快速引入 Bootstrap 5，不需要安裝任何工具，幾行程式碼就能開始。</p>
+  </div>
+
+  <!-- ── 什麼是 Bootstrap 5 ── -->
+  <h2 class="bs-section">Bootstrap 5 是什麼？</h2>
+  <p>Bootstrap 是一套<strong>前端 CSS 框架</strong>，提供預先設計好的元件、網格系統與工具類別，讓開發者可以快速建立響應式網頁。</p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="card h-100 border-0 bg-light">
+        <div class="card-body">
+          <h6 class="card-title text-success"><i class="bi bi-check-circle-fill me-1"></i>Bootstrap 5 新特性</h6>
+          <ul class="mb-0 small">
+            <li>移除 jQuery 依賴，改為原生 JavaScript</li>
+            <li>引入 CSS Custom Properties（自訂屬性）</li>
+            <li>新增 RTL（右至左）語言支援</li>
+            <li>Offcanvas 元件（全新）</li>
+            <li>浮動標籤（Floating Labels）表單</li>
+            <li>更完善的工具類別 API</li>
+            <li>深色模式（v5.3 新增）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 border-0 bg-light">
+        <div class="card-body">
+          <h6 class="card-title text-primary"><i class="bi bi-info-circle-fill me-1"></i>核心設計原則</h6>
+          <ul class="mb-0 small">
+            <li><strong>Mobile First</strong>：先設計手機版，再向上擴展</li>
+            <li><strong>Flexbox</strong>：所有排版以 Flexbox 為基礎</li>
+            <li><strong>Utility First</strong>：大量工具類別，減少自訂 CSS</li>
+            <li><strong>Customizable</strong>：透過 Sass 變數深度客製化</li>
+            <li><strong>Accessible</strong>：內建 ARIA 屬性支援</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CDN 引入 ── -->
+  <h2 class="bs-section">CDN 引入方式</h2>
+  <p>最簡單的引入方式是使用 CDN（內容傳遞網路），不需下載任何檔案，直接在 HTML 中加入連結即可。</p>
+
+  <h3 class="bs-subsection">① CSS — 放在 <code>&lt;head&gt;</code> 標籤內</h3>
+<pre class="bs-code">&lt;link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"&gt;</pre>
+
+  <h3 class="bs-subsection">② JavaScript Bundle — 放在 <code>&lt;/body&gt;</code> 標籤前</h3>
+<pre class="bs-code">&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"&gt;&lt;/script&gt;</pre>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>bundle.min.js 包含什麼？</strong><br>
+    <code>bootstrap.bundle.min.js</code> 已將 Popper.js（用於 Dropdown、Tooltip、Popover 的定位計算）一起打包，使用這個版本就不需要額外引入 Popper.js。
+  </div>
+
+  <!-- ── 完整 HTML 模板 ── -->
+  <h2 class="bs-section">完整 HTML 起始模板</h2>
+  <p>以下是建立一個 Bootstrap 5 頁面的最小完整結構：</p>
+
+<pre class="bs-code">&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;我的 Bootstrap 5 頁面&lt;/title&gt;
+
+  &lt;!-- Bootstrap CSS --&gt;
+  &lt;link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- 頁面內容放這裡 --&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;Hello, Bootstrap 5!&lt;/h1&gt;
+    &lt;p class="lead"&gt;開始你的第一個 Bootstrap 5 專案。&lt;/p&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;按我&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Bootstrap JS Bundle --&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+          crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <div class="bs-demo">
+    <h1>Hello, Bootstrap 5!</h1>
+    <p class="lead">開始你的第一個 Bootstrap 5 專案。</p>
+    <button type="button" class="btn btn-primary">按我</button>
+  </div>
+  <p class="bs-demo-label">↑ 實際渲染結果</p>
+
+  <!-- ── 必要設定說明 ── -->
+  <h2 class="bs-section">必要設定說明</h2>
+
+  <h3 class="bs-subsection">① HTML5 DOCTYPE</h3>
+  <p>Bootstrap 5 要求使用 HTML5 規範，必須在文件最頂端宣告：</p>
+<pre class="bs-code">&lt;!DOCTYPE html&gt;</pre>
+  <div class="bs-callout bs-callout-warn">
+    <strong>⚠️ 注意：</strong>缺少 DOCTYPE 會導致瀏覽器進入「Quirks Mode」，使 Bootstrap 樣式出現非預期的顯示問題。
+  </div>
+
+  <h3 class="bs-subsection">② lang 屬性</h3>
+  <p>建議設定 <code>lang</code> 屬性，對中文網頁使用 <code>zh-Hant</code>（繁體中文）：</p>
+<pre class="bs-code">&lt;html lang="zh-Hant"&gt;</pre>
+
+  <h3 class="bs-subsection">③ 字元編碼</h3>
+<pre class="bs-code">&lt;meta charset="UTF-8"&gt;</pre>
+  <p>必須放在 <code>&lt;head&gt;</code> 的第一行，確保正確顯示所有字元。</p>
+
+  <h3 class="bs-subsection">④ Viewport Meta 標籤（響應式關鍵）</h3>
+<pre class="bs-code">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+  <table class="table table-bordered prop-table">
+    <thead>
+      <tr><th>屬性值</th><th>說明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>width=device-width</code></td><td>將頁面寬度設為裝置螢幕寬度</td></tr>
+      <tr><td><code>initial-scale=1.0</code></td><td>初始縮放比例為 1（不縮放）</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── Mobile First ── -->
+  <h2 class="bs-section">Mobile First 設計哲學</h2>
+  <p>Bootstrap 採用「<strong>手機優先</strong>」的設計策略：先設計最小螢幕的版面，再透過 Media Query 逐步擴展到平板、桌機。</p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">📱</div>
+          <div class="small fw-bold">手機</div>
+          <div class="small text-muted">&lt; 576px</div>
+        </div>
+        <i class="bi bi-arrow-right text-muted"></i>
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">📱</div>
+          <div class="small fw-bold">小平板</div>
+          <div class="small text-muted">≥ 576px</div>
+        </div>
+        <i class="bi bi-arrow-right text-muted"></i>
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">📟</div>
+          <div class="small fw-bold">平板</div>
+          <div class="small text-muted">≥ 768px</div>
+        </div>
+        <i class="bi bi-arrow-right text-muted"></i>
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">💻</div>
+          <div class="small fw-bold">筆電</div>
+          <div class="small text-muted">≥ 992px</div>
+        </div>
+        <i class="bi bi-arrow-right text-muted"></i>
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">🖥️</div>
+          <div class="small fw-bold">桌機</div>
+          <div class="small text-muted">≥ 1200px</div>
+        </div>
+        <i class="bi bi-arrow-right text-muted"></i>
+        <div class="text-center p-2 border rounded" style="min-width:70px">
+          <div class="fs-5">🖥️</div>
+          <div class="small fw-bold">大桌機</div>
+          <div class="small text-muted">≥ 1400px</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bs-callout bs-callout-tip">
+    <strong>✅ 實作原則：</strong>先不加斷點前綴（如 <code>col-12</code>），讓手機版正確後，再加 <code>col-sm-</code>、<code>col-md-</code> 等斷點前綴調整較大螢幕的版面。
+  </div>
+
+  <!-- ── Reboot ── -->
+  <h2 class="bs-section">Reboot 重置樣式</h2>
+  <p>Bootstrap 內建 <strong>Reboot</strong>，這是以 Normalize.css 為基礎的全局樣式重置，確保各瀏覽器的預設樣式一致。</p>
+
+  <table class="table table-bordered prop-table">
+    <thead>
+      <tr><th>Reboot 設定項目</th><th>說明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>box-sizing: border-box</code></td><td>所有元素改用 border-box 盒模型（邊距含在寬高內）</td></tr>
+      <tr><td>字型設定</td><td>使用系統原生字型堆疊（San Francisco / Segoe UI / Ubuntu 等）</td></tr>
+      <tr><td><code>&lt;body&gt;</code> 預設字型</td><td>font-size: 1rem（通常為 16px），line-height: 1.5</td></tr>
+      <tr><td>連結顏色</td><td>預設使用 <code>--bs-link-color</code> CSS 變數</td></tr>
+      <tr><td>圖片</td><td><code>max-width: 100%</code>，不超出父容器</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-callout bs-callout-info">
+    <strong>ℹ️ 資訊：</strong>Reboot 是自動套用的，只要引入 Bootstrap CSS 就會生效，不需要額外設定。
+  </div>
+
+  <!-- ── 瀏覽器支援 ── -->
+  <h2 class="bs-section">瀏覽器支援</h2>
+  <p>Bootstrap 5 支援所有<strong>主流現代瀏覽器</strong>的最新穩定版本。</p>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge bg-success py-2 px-3"><i class="bi bi-check-lg me-1"></i>Chrome（最新版）</span>
+    <span class="badge bg-success py-2 px-3"><i class="bi bi-check-lg me-1"></i>Firefox（最新版）</span>
+    <span class="badge bg-success py-2 px-3"><i class="bi bi-check-lg me-1"></i>Edge（最新版）</span>
+    <span class="badge bg-success py-2 px-3"><i class="bi bi-check-lg me-1"></i>Safari（最新版）</span>
+    <span class="badge bg-success py-2 px-3"><i class="bi bi-check-lg me-1"></i>Opera（最新版）</span>
+    <span class="badge bg-danger py-2 px-3"><i class="bi bi-x-lg me-1"></i>IE 11（不支援）</span>
+  </div>
+
+  <!-- Prev / Next -->
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="index.html" class="btn btn-outline-secondary btn-sm">← 目錄首頁</a>
+    <a href="02-grid-system.html" class="btn btn-primary btn-sm">網格系統 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link active" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

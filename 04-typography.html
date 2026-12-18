@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 04 文字排版</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link active" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">文字排版</li>
+      </ol>
+    </nav>
+    <h1>✍️ 文字排版</h1>
+    <p class="lead">Bootstrap 5 的 Typography 元件 — 標題、展示型文字、段落、行內元素與文字工具類別。</p>
+  </div>
+
+  <!-- ── 標題 ── -->
+  <h2 class="bs-section">標題（Headings）</h2>
+  <p>使用 HTML 標籤 <code>&lt;h1&gt;</code>~<code>&lt;h6&gt;</code>，或使用 <code>.h1</code>~<code>.h6</code> class 在非標題元素上套用同樣的樣式。</p>
+
+<pre class="bs-code">&lt;h1&gt;h1. Bootstrap 標題&lt;/h1&gt;
+&lt;h2&gt;h2. Bootstrap 標題&lt;/h2&gt;
+&lt;h3&gt;h3. Bootstrap 標題&lt;/h3&gt;
+&lt;h4&gt;h4. Bootstrap 標題&lt;/h4&gt;
+&lt;h5&gt;h5. Bootstrap 標題&lt;/h5&gt;
+&lt;h6&gt;h6. Bootstrap 標題&lt;/h6&gt;
+
+&lt;!-- 非標題元素使用標題樣式 --&gt;
+&lt;p class="h3"&gt;這是段落，但套用 h3 的樣式&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <h1>h1. Bootstrap 標題 (2rem)</h1>
+    <h2>h2. Bootstrap 標題 (1.5rem)</h2>
+    <h3>h3. Bootstrap 標題 (1.25rem)</h3>
+    <h4>h4. Bootstrap 標題 (1rem)</h4>
+    <h5>h5. Bootstrap 標題 (0.875rem)</h5>
+    <h6>h6. Bootstrap 標題 (0.75rem)</h6>
+  </div>
+
+  <!-- ── 展示型標題 ── -->
+  <h2 class="bs-section">展示型標題（Display Headings）</h2>
+  <p>比普通標題更大、更醒目的顯示用標題，共 6 個層級，適合用於頁面主視覺區（Hero Section）。</p>
+
+<pre class="bs-code">&lt;h1 class="display-1"&gt;Display 1&lt;/h1&gt;
+&lt;h1 class="display-2"&gt;Display 2&lt;/h1&gt;
+&lt;h1 class="display-3"&gt;Display 3&lt;/h1&gt;
+&lt;h1 class="display-4"&gt;Display 4&lt;/h1&gt;
+&lt;h1 class="display-5"&gt;Display 5&lt;/h1&gt;
+&lt;h1 class="display-6"&gt;Display 6&lt;/h1&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="display-1 lh-1">Display 1</p>
+    <p class="display-3">Display 3</p>
+    <p class="display-5">Display 5</p>
+    <p class="display-6">Display 6</p>
+  </div>
+
+  <!-- ── 引導段落 ── -->
+  <h2 class="bs-section">引導段落（Lead）</h2>
+  <p>使用 <code>.lead</code> 讓段落文字顯得更大、更突出，常用於文章或區塊的第一段。</p>
+
+<pre class="bs-code">&lt;p class="lead"&gt;
+  這是一段引導文字，字體較大、行距較寬，適合放在重要內容的開頭。
+&lt;/p&gt;
+&lt;p&gt;這是一般段落文字，大小為 1rem。&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="lead">這是一段引導文字，字體較大（1.25rem）、行距較寬，適合放在重要內容的開頭。</p>
+    <p>這是一般段落文字，大小為 1rem。Lorem ipsum dolor sit amet.</p>
+  </div>
+
+  <!-- ── 行內元素 ── -->
+  <h2 class="bs-section">行內文字元素</h2>
+  <p>Bootstrap 保留並美化了 HTML 原生的行內語意元素：</p>
+
+<pre class="bs-code">&lt;mark&gt;螢光標記文字&lt;/mark&gt;
+&lt;del&gt;刪除線（已移除的內容）&lt;/del&gt;
+&lt;s&gt;刪除線（過期的內容）&lt;/s&gt;
+&lt;ins&gt;底線（新增的內容）&lt;/ins&gt;
+&lt;u&gt;底線文字&lt;/u&gt;
+&lt;strong&gt;粗體（重要）&lt;/strong&gt;
+&lt;em&gt;斜體（強調）&lt;/em&gt;
+&lt;small&gt;小字 (0.875em)&lt;/small&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</pre>
+
+  <div class="bs-demo">
+    <p>這段包含 <mark>螢光標記</mark>、<del>刪除線</del>、<s>過期內容</s>、<ins>新增內容</ins>、<u>底線</u>、<strong>粗體</strong>、<em>斜體</em>、<small>小字</small> 和 <abbr title="HyperText Markup Language" class="initialism">HTML</abbr> 縮寫。</p>
+  </div>
+
+  <!-- ── 文字工具 ── -->
+  <h2 class="bs-section">文字工具類別</h2>
+
+  <h3 class="bs-subsection">① 文字對齊</h3>
+<pre class="bs-code">&lt;p class="text-start"&gt;靠左對齊（預設）&lt;/p&gt;
+&lt;p class="text-center"&gt;置中對齊&lt;/p&gt;
+&lt;p class="text-end"&gt;靠右對齊&lt;/p&gt;
+
+&lt;!-- 響應式對齊 --&gt;
+&lt;p class="text-sm-start text-md-center text-lg-end"&gt;...&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="text-start border-bottom pb-1">text-start：靠左對齊</p>
+    <p class="text-center border-bottom pb-1">text-center：置中對齊</p>
+    <p class="text-end">text-end：靠右對齊</p>
+  </div>
+
+  <h3 class="bs-subsection">② 文字轉換</h3>
+<pre class="bs-code">&lt;p class="text-lowercase"&gt;Lowercase Text&lt;/p&gt;   &lt;!-- 全小寫 --&gt;
+&lt;p class="text-uppercase"&gt;Uppercase Text&lt;/p&gt;   &lt;!-- 全大寫 --&gt;
+&lt;p class="text-capitalize"&gt;capitalized text&lt;/p&gt; &lt;!-- 首字大寫 --&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="text-lowercase">Lowercase Text → <strong>lowercase text</strong></p>
+    <p class="text-uppercase">Uppercase Text → <strong>UPPERCASE TEXT</strong></p>
+    <p class="text-capitalize">capitalized text → <strong>Capitalized Text</strong></p>
+  </div>
+
+  <h3 class="bs-subsection">③ 文字粗細與字型</h3>
+<pre class="bs-code">&lt;p class="fw-bold"&gt;粗體（700）&lt;/p&gt;
+&lt;p class="fw-semibold"&gt;半粗體（600）&lt;/p&gt;
+&lt;p class="fw-medium"&gt;中等（500）&lt;/p&gt;
+&lt;p class="fw-normal"&gt;正常（400）&lt;/p&gt;
+&lt;p class="fw-light"&gt;細體（300）&lt;/p&gt;
+&lt;p class="fst-italic"&gt;斜體字&lt;/p&gt;
+&lt;p class="fst-normal"&gt;正常字型&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="fw-bold mb-1">fw-bold：粗體（700）</p>
+    <p class="fw-semibold mb-1">fw-semibold：半粗體（600）</p>
+    <p class="fw-medium mb-1">fw-medium：中等（500）</p>
+    <p class="fw-normal mb-1">fw-normal：正常（400）</p>
+    <p class="fw-light mb-1">fw-light：細體（300）</p>
+    <p class="fst-italic mb-0">fst-italic：斜體字</p>
+  </div>
+
+  <h3 class="bs-subsection">④ 行高（Line Height）</h3>
+<pre class="bs-code">&lt;p class="lh-1"&gt;行高 1&lt;/p&gt;
+&lt;p class="lh-sm"&gt;行高 1.25&lt;/p&gt;
+&lt;p class="lh-base"&gt;行高 1.5（預設）&lt;/p&gt;
+&lt;p class="lh-lg"&gt;行高 2&lt;/p&gt;</pre>
+
+  <h3 class="bs-subsection">⑤ 文字裝飾（Decoration）</h3>
+<pre class="bs-code">&lt;a href="#" class="text-decoration-none"&gt;無底線連結&lt;/a&gt;
+&lt;p class="text-decoration-underline"&gt;加底線&lt;/p&gt;
+&lt;p class="text-decoration-line-through"&gt;刪除線&lt;/p&gt;</pre>
+
+  <div class="bs-demo">
+    <a href="#" class="text-decoration-none me-3">無底線連結</a>
+    <span class="text-decoration-underline me-3">加底線</span>
+    <span class="text-decoration-line-through">刪除線</span>
+  </div>
+
+  <!-- ── 清單 ── -->
+  <h2 class="bs-section">清單樣式</h2>
+
+  <h3 class="bs-subsection">移除清單樣式</h3>
+<pre class="bs-code">&lt;ul class="list-unstyled"&gt;
+  &lt;li&gt;無符號項目一&lt;/li&gt;
+  &lt;li&gt;無符號項目二&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <div class="bs-demo">
+    <ul class="list-unstyled mb-0">
+      <li>無符號項目一</li>
+      <li>無符號項目二</li>
+    </ul>
+  </div>
+
+  <h3 class="bs-subsection">水平清單</h3>
+<pre class="bs-code">&lt;ul class="list-inline"&gt;
+  &lt;li class="list-inline-item"&gt;首頁&lt;/li&gt;
+  &lt;li class="list-inline-item"&gt;關於&lt;/li&gt;
+  &lt;li class="list-inline-item"&gt;聯絡&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  <div class="bs-demo">
+    <ul class="list-inline mb-0">
+      <li class="list-inline-item">首頁</li>
+      <li class="list-inline-item">·</li>
+      <li class="list-inline-item">關於</li>
+      <li class="list-inline-item">·</li>
+      <li class="list-inline-item">聯絡</li>
+    </ul>
+  </div>
+
+  <!-- ── Blockquote ── -->
+  <h2 class="bs-section">引言（Blockquote）</h2>
+<pre class="bs-code">&lt;blockquote class="blockquote"&gt;
+  &lt;p&gt;這是一段引言文字。&lt;/p&gt;
+  &lt;footer class="blockquote-footer"&gt;
+    作者姓名 &lt;cite title="來源"&gt;書名&lt;/cite&gt;
+  &lt;/footer&gt;
+&lt;/blockquote&gt;</pre>
+
+  <div class="bs-demo">
+    <blockquote class="blockquote">
+      <p>「設計不只是外觀和感覺，設計是它的運作方式。」</p>
+      <footer class="blockquote-footer">Steve Jobs，<cite title="引用來源">Apple Inc.</cite></footer>
+    </blockquote>
+  </div>
+
+  <!-- Summary Table -->
+  <h2 class="bs-section">文字類別快速參考</h2>
+  <table class="table table-bordered prop-table">
+    <thead class="table-dark">
+      <tr><th>類別</th><th>Class</th><th>說明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="6">對齊</td><td><code>text-start</code></td><td>靠左</td></tr>
+      <tr><td><code>text-center</code></td><td>置中</td></tr>
+      <tr><td><code>text-end</code></td><td>靠右</td></tr>
+      <tr><td><code>text-sm/md/lg-start/center/end</code></td><td>響應式對齊</td></tr>
+      <tr><td><code>text-wrap</code></td><td>允許換行</td></tr>
+      <tr><td><code>text-nowrap</code></td><td>禁止換行</td></tr>
+      <tr><td rowspan="3">轉換</td><td><code>text-lowercase</code></td><td>全小寫</td></tr>
+      <tr><td><code>text-uppercase</code></td><td>全大寫</td></tr>
+      <tr><td><code>text-capitalize</code></td><td>首字大寫</td></tr>
+      <tr><td rowspan="5">粗細</td><td><code>fw-bold</code></td><td>700</td></tr>
+      <tr><td><code>fw-semibold</code></td><td>600</td></tr>
+      <tr><td><code>fw-medium</code></td><td>500</td></tr>
+      <tr><td><code>fw-normal</code></td><td>400</td></tr>
+      <tr><td><code>fw-light</code></td><td>300</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="03-layout.html" class="btn btn-outline-secondary btn-sm">← 版面配置</a>
+    <a href="05-colors.html" class="btn btn-primary btn-sm">色彩系統 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link active" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

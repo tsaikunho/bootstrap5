@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 03 版面配置</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link active" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">版面配置</li>
+      </ol>
+    </nav>
+    <h1>🗂️ 版面配置</h1>
+    <p class="lead">容器種類、欄位間距、偏移、排序與對齊 — 網格系統進階應用。</p>
+  </div>
+
+  <!-- ── 容器 ── -->
+  <h2 class="bs-section">容器（Containers）</h2>
+  <p>容器是 Bootstrap 版面的基本包覆元素，負責限制內容最大寬度並置中。共有三種類型：</p>
+
+  <table class="table table-bordered prop-table">
+    <thead class="table-dark">
+      <tr><th>Class</th><th>xs &lt;576</th><th>sm ≥576</th><th>md ≥768</th><th>lg ≥992</th><th>xl ≥1200</th><th>xxl ≥1400</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.container</code></td><td>100%</td><td>540px</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+      <tr><td><code>.container-sm</code></td><td>100%</td><td>540px</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+      <tr><td><code>.container-md</code></td><td>100%</td><td>100%</td><td>720px</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+      <tr><td><code>.container-lg</code></td><td>100%</td><td>100%</td><td>100%</td><td>960px</td><td>1140px</td><td>1320px</td></tr>
+      <tr><td><code>.container-xl</code></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>1140px</td><td>1320px</td></tr>
+      <tr><td><code>.container-fluid</code></td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+    </tbody>
+  </table>
+
+<pre class="bs-code">&lt;div class="container"&gt;      &lt;!-- 響應式固定寬度 --&gt;
+&lt;div class="container-fluid"&gt; &lt;!-- 永遠 100% 寬 --&gt;
+&lt;div class="container-md"&gt;   &lt;!-- md 以下 100%，md 以上固定寬 --&gt;</pre>
+
+  <!-- ── 間距 Gutters ── -->
+  <h2 class="bs-section">欄位間距（Gutters）</h2>
+  <p>Gutters 是 <code>.row</code> 中欄位之間的間距，預設為 <strong>1.5rem（水平 0.75rem + 0.75rem）</strong>。</p>
+
+  <table class="table table-bordered prop-table">
+    <thead>
+      <tr><th>Class</th><th>說明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.g-{0~5}</code></td><td>同時設定水平 + 垂直間距</td></tr>
+      <tr><td><code>.gx-{0~5}</code></td><td>只設定水平間距（欄左右）</td></tr>
+      <tr><td><code>.gy-{0~5}</code></td><td>只設定垂直間距（欄上下）</td></tr>
+      <tr><td><code>.g-0</code></td><td>移除所有間距</td></tr>
+    </tbody>
+  </table>
+
+<pre class="bs-code">&lt;div class="row g-4"&gt;         &lt;!-- 水平垂直均設 1.5rem 間距 --&gt;
+  &lt;div class="col-6"&gt;...&lt;/div&gt;
+  &lt;div class="col-6"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row gx-5 gy-2"&gt;  &lt;!-- 水平 3rem、垂直 0.5rem --&gt;
+  &lt;div class="col-4"&gt;...&lt;/div&gt;
+  &lt;div class="col-4"&gt;...&lt;/div&gt;
+  &lt;div class="col-4"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <p class="small text-muted mb-1"><code>g-3</code>：均等間距</p>
+    <div class="row g-3 mb-3">
+      <div class="col-6"><div class="demo-cell">col-6</div></div>
+      <div class="col-6"><div class="demo-cell">col-6</div></div>
+      <div class="col-6"><div class="demo-cell">col-6</div></div>
+      <div class="col-6"><div class="demo-cell">col-6</div></div>
+    </div>
+    <p class="small text-muted mb-1"><code>g-0</code>：無間距</p>
+    <div class="row g-0">
+      <div class="col-6"><div class="demo-cell" style="border-radius:0">col-6</div></div>
+      <div class="col-6"><div class="demo-cell demo-cell-alt" style="border-radius:0">col-6</div></div>
+    </div>
+  </div>
+
+  <!-- ── 欄位偏移 ── -->
+  <h2 class="bs-section">欄位偏移（Offset）</h2>
+  <p>使用 <code>.offset-{n}</code> 或 <code>.offset-{bp}-{n}</code>，讓欄位向右移動 n 欄的距離。</p>
+
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col-4"&gt;.col-4&lt;/div&gt;
+  &lt;div class="col-4 offset-4"&gt;.col-4 .offset-4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="col-md-6 offset-md-3"&gt;置中欄（偏移 3）&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row mb-2">
+      <div class="col-4"><div class="demo-cell">col-4</div></div>
+      <div class="col-4 offset-4"><div class="demo-cell">col-4 offset-4</div></div>
+    </div>
+    <div class="row">
+      <div class="col-6 offset-3"><div class="demo-cell">col-6 offset-3（置中）</div></div>
+    </div>
+  </div>
+
+  <!-- ── 欄位排序 ── -->
+  <h2 class="bs-section">欄位排序（Order）</h2>
+  <p>使用 <code>.order-{n}</code> 改變欄位的視覺排列順序（不影響 HTML 結構）。</p>
+
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col order-3"&gt;顯示第三&lt;/div&gt;
+  &lt;div class="col order-1"&gt;顯示第一&lt;/div&gt;
+  &lt;div class="col order-2"&gt;顯示第二&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col order-3"><div class="demo-cell">HTML 第一<br>order-3（視覺最後）</div></div>
+      <div class="col order-1"><div class="demo-cell demo-cell-alt">HTML 第二<br>order-1（視覺最前）</div></div>
+      <div class="col order-2"><div class="demo-cell">HTML 第三<br>order-2（視覺中間）</div></div>
+    </div>
+  </div>
+
+  <div class="bs-callout bs-callout-tip">
+    <strong>✅ 實用情境：</strong>在手機版上，將「重要內容」放在上方，桌機版則換回原始順序，只需配合斷點：<code>.order-md-1</code>。
+  </div>
+
+  <!-- ── 垂直對齊 ── -->
+  <h2 class="bs-section">對齊方式</h2>
+
+  <h3 class="bs-subsection">垂直對齊（Align Items）</h3>
+  <p>在 <code>.row</code> 上設定，控制所有欄位的垂直對齊：</p>
+
+<pre class="bs-code">&lt;div class="row align-items-start"&gt;   &lt;!-- 靠上 --&gt;
+&lt;div class="row align-items-center"&gt;  &lt;!-- 置中 --&gt;
+&lt;div class="row align-items-end"&gt;     &lt;!-- 靠下 --&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row align-items-center g-2 mb-2" style="height:80px; background:rgba(13,110,253,.05); border:1px dashed #0d6efd22; border-radius:4px;">
+      <div class="col"><div class="demo-cell" style="height:40px">高 40px</div></div>
+      <div class="col"><div class="demo-cell" style="height:60px">高 60px</div></div>
+      <div class="col"><div class="demo-cell" style="height:30px">高 30px</div></div>
+    </div>
+    <p class="small text-muted"><code>.align-items-center</code> — 垂直置中</p>
+  </div>
+
+  <p>在個別 <code>.col</code> 上設定，只影響該欄：</p>
+<pre class="bs-code">&lt;div class="col align-self-start"&gt;   &lt;!-- 此欄靠上 --&gt;
+&lt;div class="col align-self-center"&gt;  &lt;!-- 此欄置中 --&gt;
+&lt;div class="col align-self-end"&gt;     &lt;!-- 此欄靠下 --&gt;</pre>
+
+  <h3 class="bs-subsection">水平對齊（Justify Content）</h3>
+  <p>在 <code>.row</code> 上設定，控制欄位的水平分布（當欄位未填滿 12 欄時有效）：</p>
+
+  <table class="table table-bordered prop-table">
+    <thead><tr><th>Class</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td><code>justify-content-start</code></td><td>靠左對齊（預設）</td></tr>
+      <tr><td><code>justify-content-center</code></td><td>置中</td></tr>
+      <tr><td><code>justify-content-end</code></td><td>靠右</td></tr>
+      <tr><td><code>justify-content-between</code></td><td>兩端對齊，間距均分</td></tr>
+      <tr><td><code>justify-content-around</code></td><td>欄位兩側均分間距</td></tr>
+      <tr><td><code>justify-content-evenly</code></td><td>所有間距相等</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-demo">
+    <div class="row justify-content-center g-2">
+      <div class="col-3"><div class="demo-cell">col-3</div></div>
+      <div class="col-3"><div class="demo-cell demo-cell-alt">col-3</div></div>
+    </div>
+    <p class="small text-muted mt-1"><code>.justify-content-center</code> — 兩個 col-3 置中排列</p>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="02-grid-system.html" class="btn btn-outline-secondary btn-sm">← 網格系統</a>
+    <a href="04-typography.html" class="btn btn-primary btn-sm">文字排版 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link active" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 講義 — 02 網格系統</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark sticky-top bs-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-bootstrap-fill text-primary me-1"></i>
+      Bootstrap 5 <span class="text-primary">講義</span>
+      <span class="bs-version ms-2">v5.3.9</span>
+    </a>
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="bs-sidebar d-none d-lg-block">
+  <a class="bs-sidebar-brand" href="index.html">
+    <i class="bi bi-bootstrap-fill text-primary me-2" style="font-size:1.2rem"></i>
+    Bootstrap 5 講義
+    <span class="bs-version ms-auto">5.3.9</span>
+  </a>
+  <div class="bs-sidebar-category">開始使用</div>
+  <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+  <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+  <div class="bs-sidebar-category">版面配置</div>
+  <a class="bs-sidebar-link active" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+  <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+  <div class="bs-sidebar-category">內容樣式</div>
+  <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+  <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+  <div class="bs-sidebar-category">元件</div>
+  <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+  <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+  <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+  <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+  <div class="bs-sidebar-category">進階</div>
+  <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+</nav>
+
+<main class="bs-main">
+
+  <div class="bs-page-header">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bs-breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+        <li class="breadcrumb-item active">網格系統</li>
+      </ol>
+    </nav>
+    <h1>📐 網格系統</h1>
+    <p class="lead">Bootstrap 5 的核心 — 以 Flexbox 為基礎的 12 欄響應式網格，搭配 6 個斷點靈活控制版面。</p>
+  </div>
+
+  <!-- ── 核心概念 ── -->
+  <h2 class="bs-section">核心概念</h2>
+  <p>網格系統建立在三個層級：<strong>容器 → 列 → 欄</strong>，每一列最多可分成 <strong>12 欄</strong>。</p>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>記住三個關鍵 class：</strong>
+    <code>.container</code>（容器） → <code>.row</code>（列） → <code>.col-*</code>（欄）
+  </div>
+
+<pre class="bs-code">&lt;div class="container"&gt;      &lt;!-- ① 容器：限制最大寬度，左右置中 --&gt;
+  &lt;div class="row"&gt;          &lt;!-- ② 列：清除 col 的 padding，建立 flex 容器 --&gt;
+    &lt;div class="col-4"&gt;...&lt;/div&gt;  &lt;!-- ③ 欄：佔 12 欄中的 4 欄 (1/3 寬) --&gt;
+    &lt;div class="col-8"&gt;...&lt;/div&gt;  &lt;!--    欄：佔 12 欄中的 8 欄 (2/3 寬) --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-4"><div class="demo-cell">col-4（4/12）</div></div>
+        <div class="col-8"><div class="demo-cell demo-cell-alt">col-8（8/12）</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="bs-demo-label">↑ 實際渲染結果</p>
+
+  <!-- ── 六個斷點 ── -->
+  <h2 class="bs-section">六個響應式斷點</h2>
+  <p>Bootstrap 5 定義了六個斷點（Breakpoints），對應不同的裝置尺寸。<strong>Class 前綴越大，觸發的螢幕越寬。</strong></p>
+
+  <table class="table table-bordered prop-table">
+    <thead class="table-dark">
+      <tr>
+        <th>斷點</th>
+        <th>Class 前綴</th>
+        <th>最小寬度</th>
+        <th>容器最大寬度</th>
+        <th>適用裝置</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Extra small</td><td><code>col-</code></td><td><em>無（全部適用）</em></td><td>None（100%）</td><td>📱 手機（直向）</td></tr>
+      <tr><td>Small</td><td><code>col-sm-</code></td><td>≥ 576px</td><td>540px</td><td>📱 手機（橫向）</td></tr>
+      <tr><td>Medium</td><td><code>col-md-</code></td><td>≥ 768px</td><td>720px</td><td>📟 平板</td></tr>
+      <tr><td>Large</td><td><code>col-lg-</code></td><td>≥ 992px</td><td>960px</td><td>💻 筆電</td></tr>
+      <tr><td>Extra large</td><td><code>col-xl-</code></td><td>≥ 1200px</td><td>1140px</td><td>🖥️ 桌機</td></tr>
+      <tr><td>XXL</td><td><code>col-xxl-</code></td><td>≥ 1400px</td><td>1320px</td><td>🖥️ 大螢幕</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bs-callout bs-callout-tip">
+    <strong>✅ 斷點是「最小寬度」觸發：</strong>
+    <code>col-md-6</code> 表示在 ≥768px 時佔 6 欄（半寬），在更窄的螢幕自動變成 100%。
+  </div>
+
+  <!-- ── 自動等寬欄 ── -->
+  <h2 class="bs-section">自動等寬欄（Auto-layout）</h2>
+
+  <h3 class="bs-subsection">① 純 .col — 自動平分空間</h3>
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col"&gt;欄 A&lt;/div&gt;
+  &lt;div class="col"&gt;欄 B&lt;/div&gt;
+  &lt;div class="col"&gt;欄 C&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col"><div class="demo-cell">欄 A</div></div>
+      <div class="col"><div class="demo-cell">欄 B</div></div>
+      <div class="col"><div class="demo-cell">欄 C</div></div>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">② 設定一欄寬度，其他自動填滿</h3>
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col"&gt;自動&lt;/div&gt;
+  &lt;div class="col-6"&gt;固定 6 欄&lt;/div&gt;
+  &lt;div class="col"&gt;自動&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col"><div class="demo-cell demo-cell-alt">自動</div></div>
+      <div class="col-6"><div class="demo-cell">固定 6 欄</div></div>
+      <div class="col"><div class="demo-cell demo-cell-alt">自動</div></div>
+    </div>
+  </div>
+
+  <h3 class="bs-subsection">③ .col-auto — 依內容寬度</h3>
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col"&gt;自動填滿&lt;/div&gt;
+  &lt;div class="col-auto"&gt;依內容寬度&lt;/div&gt;
+  &lt;div class="col"&gt;自動填滿&lt;/div&gt;
+&lt;/div&gt;</pre>
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col"><div class="demo-cell demo-cell-alt">自動填滿</div></div>
+      <div class="col-auto"><div class="demo-cell">依內容寬度</div></div>
+      <div class="col"><div class="demo-cell demo-cell-alt">自動填滿</div></div>
+    </div>
+  </div>
+
+  <!-- ── 多斷點配置 ── -->
+  <h2 class="bs-section">多斷點配置（響應式欄位）</h2>
+  <p>在同一元素上套用多個斷點 class，可讓版面在不同螢幕寬度呈現不同結構：</p>
+
+<pre class="bs-code">&lt;!-- 手機：12欄（全寬），平板：6欄（半寬），桌機：4欄（三分之一） --&gt;
+&lt;div class="row"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;卡片 1&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;卡片 2&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;卡片 3&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4"><div class="demo-cell mb-2">卡片 1<br><small>12 / md:6 / lg:4</small></div></div>
+      <div class="col-12 col-md-6 col-lg-4"><div class="demo-cell mb-2">卡片 2<br><small>12 / md:6 / lg:4</small></div></div>
+      <div class="col-12 col-md-6 col-lg-4"><div class="demo-cell">卡片 3<br><small>12 / md:6 / lg:4</small></div></div>
+    </div>
+  </div>
+  <p class="bs-demo-label">↑ 縮小瀏覽器視窗觀察欄位如何變化</p>
+
+  <!-- ── 巢狀網格 ── -->
+  <h2 class="bs-section">巢狀網格（Nesting）</h2>
+  <p>在 <code>.col</code> 內部再建立一個新的 <code>.row</code>，即可實現巢狀結構。內層 row 也是 12 欄制，相對於外層欄的寬度計算。</p>
+
+<pre class="bs-code">&lt;div class="row"&gt;
+  &lt;div class="col-sm-9"&gt;
+    外層：9 欄
+    &lt;div class="row"&gt;          &lt;!-- 巢狀 row --&gt;
+      &lt;div class="col-8 col-sm-6"&gt;內層：8欄 / sm:6欄&lt;/div&gt;
+      &lt;div class="col-4 col-sm-6"&gt;內層：4欄 / sm:6欄&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-sm-3"&gt;外層：3 欄&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row">
+      <div class="col-sm-9">
+        <div class="demo-cell demo-cell-alt mb-2" style="font-size:.7rem">外層 col-sm-9</div>
+        <div class="row">
+          <div class="col-8 col-sm-6"><div class="demo-cell" style="font-size:.7rem">內 col-8 / sm-6</div></div>
+          <div class="col-4 col-sm-6"><div class="demo-cell" style="font-size:.7rem">內 col-4 / sm-6</div></div>
+        </div>
+      </div>
+      <div class="col-sm-3"><div class="demo-cell demo-cell-alt" style="height:100%;font-size:.7rem">外層 col-sm-3</div></div>
+    </div>
+  </div>
+
+  <!-- ── Row Columns ── -->
+  <h2 class="bs-section">Row Columns 快速設定</h2>
+  <p>在 <code>.row</code> 上加 <code>.row-cols-N</code>，可快速指定每列顯示幾欄，不需在每個 <code>.col</code> 上個別設定。</p>
+
+<pre class="bs-code">&lt;!-- 手機每列 1 個，sm 每列 2 個，md 每列 3 個，lg 每列 4 個 --&gt;
+&lt;div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3"&gt;
+  &lt;div class="col"&gt;項目 1&lt;/div&gt;
+  &lt;div class="col"&gt;項目 2&lt;/div&gt;
+  &lt;div class="col"&gt;項目 3&lt;/div&gt;
+  &lt;div class="col"&gt;項目 4&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-2">
+      <div class="col"><div class="demo-cell">項目 1</div></div>
+      <div class="col"><div class="demo-cell">項目 2</div></div>
+      <div class="col"><div class="demo-cell">項目 3</div></div>
+      <div class="col"><div class="demo-cell">項目 4</div></div>
+    </div>
+  </div>
+  <p class="bs-demo-label">↑ 縮小瀏覽器視窗觀察每列欄數的變化</p>
+
+  <!-- ── 12 欄視覺圖 ── -->
+  <h2 class="bs-section">12 欄分割對照圖</h2>
+  <div class="bs-demo">
+    <div class="row g-1 mb-1">
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+      <div class="col-1"><div class="demo-cell" style="font-size:.6rem">1</div></div>
+    </div>
+    <div class="row g-1 mb-1">
+      <div class="col-6"><div class="demo-cell" style="font-size:.6rem">6</div></div>
+      <div class="col-6"><div class="demo-cell demo-cell-alt" style="font-size:.6rem">6</div></div>
+    </div>
+    <div class="row g-1 mb-1">
+      <div class="col-4"><div class="demo-cell" style="font-size:.6rem">4</div></div>
+      <div class="col-4"><div class="demo-cell demo-cell-alt" style="font-size:.6rem">4</div></div>
+      <div class="col-4"><div class="demo-cell" style="font-size:.6rem">4</div></div>
+    </div>
+    <div class="row g-1 mb-1">
+      <div class="col-3"><div class="demo-cell" style="font-size:.6rem">3</div></div>
+      <div class="col-3"><div class="demo-cell demo-cell-alt" style="font-size:.6rem">3</div></div>
+      <div class="col-3"><div class="demo-cell" style="font-size:.6rem">3</div></div>
+      <div class="col-3"><div class="demo-cell demo-cell-alt" style="font-size:.6rem">3</div></div>
+    </div>
+    <div class="row g-1">
+      <div class="col-8"><div class="demo-cell" style="font-size:.6rem">8</div></div>
+      <div class="col-4"><div class="demo-cell demo-cell-alt" style="font-size:.6rem">4</div></div>
+    </div>
+  </div>
+
+  <div class="bs-prev-next d-flex justify-content-between">
+    <a href="01-getting-started.html" class="btn btn-outline-secondary btn-sm">← 快速開始</a>
+    <a href="03-layout.html" class="btn btn-primary btn-sm">版面配置 →</a>
+  </div>
+
+  <div class="bs-footer text-center">
+    Bootstrap 5 教學講義 · 前端網頁排版編輯課程 · 版本 5.3.9
+  </div>
+</main>
+
+<div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h6 class="offcanvas-title"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 講義</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body px-0 py-1">
+    <div class="bs-sidebar-category">開始使用</div>
+    <a class="bs-sidebar-link" href="index.html"><i class="bi bi-house-door-fill"></i> 目錄首頁</a>
+    <a class="bs-sidebar-link" href="01-getting-started.html"><i class="bi bi-rocket-takeoff-fill"></i> 快速開始</a>
+    <div class="bs-sidebar-category">版面配置</div>
+    <a class="bs-sidebar-link active" href="02-grid-system.html"><i class="bi bi-grid-3x3-gap-fill"></i> 網格系統</a>
+    <a class="bs-sidebar-link" href="03-layout.html"><i class="bi bi-layout-three-columns"></i> 版面配置</a>
+    <div class="bs-sidebar-category">內容樣式</div>
+    <a class="bs-sidebar-link" href="04-typography.html"><i class="bi bi-fonts"></i> 文字排版</a>
+    <a class="bs-sidebar-link" href="05-colors.html"><i class="bi bi-palette2"></i> 色彩系統</a>
+    <div class="bs-sidebar-category">元件</div>
+    <a class="bs-sidebar-link" href="06-buttons-forms.html"><i class="bi bi-ui-checks-grid"></i> 按鈕與表單</a>
+    <a class="bs-sidebar-link" href="07-nav-components.html"><i class="bi bi-compass-fill"></i> 導覽元件</a>
+    <a class="bs-sidebar-link" href="08-content-components.html"><i class="bi bi-card-heading"></i> 內容元件</a>
+    <a class="bs-sidebar-link" href="09-interactive.html"><i class="bi bi-lightning-charge-fill"></i> 互動元件</a>
+    <div class="bs-sidebar-category">進階</div>
+    <a class="bs-sidebar-link" href="10-utilities.html"><i class="bi bi-tools"></i> 工具類別</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
