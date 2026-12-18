@@ -57,7 +57,7 @@
         <li class="breadcrumb-item active">互動元件</li>
       </ol>
     </nav>
-    <h1>⚡ 互動元件</h1>
+    <h1><i class="bi bi-lightning-charge-fill me-2" style="color:#b5a898"></i>互動元件</h1>
     <p class="lead">Modal、Offcanvas、Dropdown、Collapse、Alert、Toast、Tooltip 與 Popover。</p>
   </div>
 
@@ -794,20 +794,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  // 初始化所有 Tooltips
-  document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    .forEach(el => new bootstrap.Tooltip(el));
-
-  // 初始化所有 Popovers
-  document.querySelectorAll('[data-bs-toggle="popover"]')
-    .forEach(el => new bootstrap.Popover(el));
-
-  // Toast 示範
-  document.getElementById('demoToastBtn').addEventListener('click', function () {
-    const toast = new bootstrap.Toast(document.getElementById('demoToast'), { delay: 5000 });
-    toast.show();
-  });
-</script>
+<script src="script.js"></script>
 </body>
 </html>
