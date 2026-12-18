@@ -397,6 +397,367 @@
     </button>
   </div>
 
+  <!-- ════════════════════════════════════════════════
+       綜合應用案例：任務管理系統
+       涵蓋：① Alert（操作結果通知）
+             ② Collapse（已完成任務展開/收合）
+             ③ Dropdown（每筆任務操作選單）
+             ④ Modal（刪除確認視窗）
+             ⑤ Offcanvas（新增任務側邊面板）
+             ⑥ Toast（操作成功吐司通知）
+             ⑦ Tooltip（圖示按鈕說明提示）
+             ⑧ Popover（任務詳細資訊預覽）
+  ════════════════════════════════════════════════ -->
+  <h2 class="bs-section">綜合應用案例：任務管理系統</h2>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>本案例涵蓋：</strong>
+    <ol class="mb-0">
+      <li>① <code>alert alert-dismissible</code> — 操作成功 / 錯誤通知橫幅</li>
+      <li>② <code>collapse</code> — 點擊展開/收合「已完成任務」清單</li>
+      <li>③ <code>dropdown</code> — 每筆任務的操作選單（編輯、複製、刪除）</li>
+      <li>④ <code>modal</code> — 刪除任務前的確認對話視窗</li>
+      <li>⑤ <code>offcanvas offcanvas-end</code> — 從右側滑入的「新增任務」面板</li>
+      <li>⑥ <code>toast</code> — 標記完成後右下角的操作回饋通知</li>
+      <li>⑦ <code>data-bs-toggle="tooltip"</code> — 圖示按鈕的說明文字</li>
+      <li>⑧ <code>data-bs-toggle="popover"</code> — 任務優先級的詳細資訊預覽</li>
+    </ol>
+  </div>
+
+<pre class="bs-code">&lt;!-- ① Alert — 操作通知 --&gt;
+&lt;div class="alert alert-success alert-dismissible fade show" role="alert"&gt;
+  &lt;i class="bi bi-check-circle-fill me-2"&gt;&lt;/i&gt;
+  &lt;strong&gt;任務已新增！&lt;/strong&gt; 「優化登入頁面 UI」已加入待辦清單。
+  &lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 工具列 --&gt;
+&lt;div class="d-flex gap-2 mb-3"&gt;
+  &lt;!-- ⑤ Offcanvas 觸發按鈕 --&gt;
+  &lt;button class="btn btn-primary"
+          data-bs-toggle="offcanvas" data-bs-target="#addTaskPanel"&gt;
+    + 新增任務
+  &lt;/button&gt;
+
+  &lt;!-- ③ Dropdown — 篩選 --&gt;
+  &lt;div class="dropdown"&gt;
+    &lt;button class="btn btn-outline-secondary dropdown-toggle"
+            data-bs-toggle="dropdown"&gt;篩選&lt;/button&gt;
+    &lt;ul class="dropdown-menu"&gt;
+      &lt;li&gt;&lt;a class="dropdown-item active" href="#"&gt;全部任務&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;高優先級&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;今日到期&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 任務列表 --&gt;
+&lt;ul class="list-group mb-3"&gt;
+  &lt;li class="list-group-item d-flex align-items-center gap-2"&gt;
+    &lt;input type="checkbox"&gt;
+    &lt;span class="flex-grow-1"&gt;優化登入頁面 UI&lt;/span&gt;
+
+    &lt;!-- ⑧ Popover — 任務詳情 --&gt;
+    &lt;button class="btn btn-sm btn-link p-0"
+            data-bs-toggle="popover"
+            data-bs-title="任務詳情"
+            data-bs-content="截止日：2026-12-20｜指派：前端組"&gt;
+      &lt;i class="bi bi-info-circle"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+
+    &lt;!-- ⑦ Tooltip — 編輯按鈕 --&gt;
+    &lt;button class="btn btn-sm btn-outline-secondary"
+            data-bs-toggle="tooltip" data-bs-title="編輯任務"&gt;
+      &lt;i class="bi bi-pencil"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+
+    &lt;!-- ③ Dropdown — 更多操作 --&gt;
+    &lt;div class="dropdown"&gt;
+      &lt;button class="btn btn-sm btn-outline-secondary dropdown-toggle"
+              data-bs-toggle="dropdown"&gt;⋯&lt;/button&gt;
+      &lt;ul class="dropdown-menu"&gt;
+        &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;編輯&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;複製&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;hr class="dropdown-divider"&gt;&lt;/li&gt;
+        &lt;!-- ④ Modal 觸發 --&gt;
+        &lt;li&gt;&lt;a class="dropdown-item text-danger"
+               data-bs-toggle="modal" data-bs-target="#deleteModal"&gt;
+          刪除
+        &lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;!-- ⑥ Toast 觸發 --&gt;
+    &lt;button class="btn btn-sm btn-success"
+            onclick="new bootstrap.Toast(document.getElementById('caseToast')).show()"&gt;
+      標記完成
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- ② Collapse — 已完成任務 --&gt;
+&lt;button class="btn btn-outline-secondary btn-sm"
+        data-bs-toggle="collapse" data-bs-target="#doneTasks"&gt;
+  顯示已完成任務（3）
+&lt;/button&gt;
+&lt;div class="collapse mt-2" id="doneTasks"&gt;
+  &lt;ul class="list-group opacity-75"&gt;
+    &lt;li class="list-group-item text-decoration-line-through text-muted"&gt;
+      &lt;i class="bi bi-check-circle-fill text-success me-2"&gt;&lt;/i&gt;修復登入 Bug
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;!-- ④ Modal — 刪除確認 --&gt;
+&lt;div class="modal fade" id="deleteModal" tabindex="-1"&gt;
+  &lt;div class="modal-dialog modal-sm"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;
+        &lt;h5 class="modal-title"&gt;確認刪除&lt;/h5&gt;
+        &lt;button class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-body"&gt;確定要刪除此任務嗎？此操作不可還原。&lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button class="btn btn-secondary btn-sm" data-bs-dismiss="modal"&gt;取消&lt;/button&gt;
+        &lt;button class="btn btn-danger btn-sm" data-bs-dismiss="modal"&gt;確認刪除&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ⑤ Offcanvas — 新增任務面板 --&gt;
+&lt;div class="offcanvas offcanvas-end" id="addTaskPanel" tabindex="-1"&gt;
+  &lt;div class="offcanvas-header"&gt;
+    &lt;h5 class="offcanvas-title"&gt;新增任務&lt;/h5&gt;
+    &lt;button class="btn-close" data-bs-dismiss="offcanvas"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="offcanvas-body"&gt;
+    &lt;div class="mb-3"&gt;
+      &lt;label class="form-label"&gt;任務名稱&lt;/label&gt;
+      &lt;input type="text" class="form-control" placeholder="輸入任務..."&gt;
+    &lt;/div&gt;
+    &lt;div class="mb-3"&gt;
+      &lt;label class="form-label"&gt;優先級&lt;/label&gt;
+      &lt;select class="form-select"&gt;
+        &lt;option&gt;高優先級&lt;/option&gt;
+        &lt;option selected&gt;中優先級&lt;/option&gt;
+        &lt;option&gt;低優先級&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;button class="btn btn-primary w-100"&gt;新增任務&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ⑥ Toast 容器 --&gt;
+&lt;div class="toast-container position-fixed bottom-0 end-0 p-3"&gt;
+  &lt;div id="caseToast" class="toast bg-success text-white" role="alert"&gt;
+    &lt;div class="toast-body d-flex justify-content-between align-items-center"&gt;
+      &lt;span&gt;&lt;i class="bi bi-check2-circle me-2"&gt;&lt;/i&gt;任務已標記為完成！&lt;/span&gt;
+      &lt;button class="btn-close btn-close-white" data-bs-dismiss="toast"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <!-- ① Alert -->
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill me-2"></i>
+      <strong>任務已新增！</strong>「優化登入頁面 UI」已加入待辦清單。
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- 工具列 -->
+    <div class="d-flex gap-2 mb-3">
+      <!-- ⑤ Offcanvas 觸發 -->
+      <button class="btn btn-primary btn-sm"
+              data-bs-toggle="offcanvas" data-bs-target="#caseAddTaskPanel">
+        <i class="bi bi-plus-circle me-1"></i>新增任務
+      </button>
+      <!-- ③ Dropdown 篩選 -->
+      <div class="dropdown">
+        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-funnel me-1"></i>篩選
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item active" href="#">全部任務</a></li>
+          <li><a class="dropdown-item" href="#">高優先級</a></li>
+          <li><a class="dropdown-item" href="#">今日到期</a></li>
+        </ul>
+      </div>
+      <!-- ⑦ Tooltip 重新整理按鈕 -->
+      <button class="btn btn-outline-secondary btn-sm"
+              data-bs-toggle="tooltip" data-bs-title="重新整理任務列表">
+        <i class="bi bi-arrow-clockwise"></i>
+      </button>
+    </div>
+
+    <!-- 待辦任務清單 -->
+    <ul class="list-group mb-3">
+      <!-- 任務 1 -->
+      <li class="list-group-item d-flex align-items-center gap-2 py-2">
+        <input class="form-check-input" type="checkbox">
+        <span class="flex-grow-1">
+          優化登入頁面 UI
+          <span class="badge bg-danger ms-1">高</span>
+        </span>
+        <!-- ⑧ Popover -->
+        <button class="btn btn-link btn-sm p-0 text-muted"
+                data-bs-toggle="popover"
+                data-bs-title="任務詳情"
+                data-bs-content="截止：2026-12-20 ｜ 指派：前端組 ｜ 預估 4h">
+          <i class="bi bi-info-circle"></i>
+        </button>
+        <!-- ⑦ Tooltip 編輯 -->
+        <button class="btn btn-sm btn-outline-secondary py-0"
+                data-bs-toggle="tooltip" data-bs-title="編輯此任務">
+          <i class="bi bi-pencil"></i>
+        </button>
+        <!-- ③ Dropdown 更多 -->
+        <div class="dropdown">
+          <button class="btn btn-sm btn-outline-secondary py-0 dropdown-toggle" data-bs-toggle="dropdown">⋯</button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>編輯</a></li>
+            <li><a class="dropdown-item" href="#"><i class="bi bi-files me-2"></i>複製</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <!-- ④ Modal 觸發 -->
+            <li><a class="dropdown-item text-danger" role="button"
+                   data-bs-toggle="modal" data-bs-target="#caseDeleteModal">
+              <i class="bi bi-trash me-2"></i>刪除
+            </a></li>
+          </ul>
+        </div>
+        <!-- ⑥ Toast 觸發 -->
+        <button class="btn btn-sm btn-success py-0"
+                onclick="new bootstrap.Toast(document.getElementById('caseToast')).show()">
+          <i class="bi bi-check2"></i> 完成
+        </button>
+      </li>
+      <!-- 任務 2 -->
+      <li class="list-group-item d-flex align-items-center gap-2 py-2">
+        <input class="form-check-input" type="checkbox">
+        <span class="flex-grow-1">
+          撰寫 API 文件
+          <span class="badge bg-warning text-dark ms-1">中</span>
+        </span>
+        <button class="btn btn-link btn-sm p-0 text-muted"
+                data-bs-toggle="popover"
+                data-bs-title="任務詳情"
+                data-bs-content="截止：2026-12-22 ｜ 指派：後端組 ｜ 預估 3h">
+          <i class="bi bi-info-circle"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary py-0"
+                data-bs-toggle="tooltip" data-bs-title="編輯此任務">
+          <i class="bi bi-pencil"></i>
+        </button>
+        <div class="dropdown">
+          <button class="btn btn-sm btn-outline-secondary py-0 dropdown-toggle" data-bs-toggle="dropdown">⋯</button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">編輯</a></li>
+            <li><a class="dropdown-item text-danger" role="button"
+                   data-bs-toggle="modal" data-bs-target="#caseDeleteModal">刪除</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-sm btn-success py-0"
+                onclick="new bootstrap.Toast(document.getElementById('caseToast')).show()">
+          <i class="bi bi-check2"></i> 完成
+        </button>
+      </li>
+    </ul>
+
+    <!-- ② Collapse — 已完成任務 -->
+    <button class="btn btn-outline-secondary btn-sm mb-2"
+            data-bs-toggle="collapse" data-bs-target="#caseDoneTasks">
+      <i class="bi bi-chevron-down me-1"></i>顯示已完成任務（3）
+    </button>
+    <div class="collapse" id="caseDoneTasks">
+      <ul class="list-group mb-0">
+        <li class="list-group-item text-decoration-line-through text-muted py-2">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>修復登入頁面 Bug
+        </li>
+        <li class="list-group-item text-decoration-line-through text-muted py-2">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>設計稿確認與審核
+        </li>
+        <li class="list-group-item text-decoration-line-through text-muted py-2">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>部署測試環境
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="bs-demo-label">案例：任務管理系統（涵蓋 Alert、Collapse、Dropdown、Modal 刪除確認、Offcanvas 新增面板、Toast 完成通知、Tooltip 圖示提示、Popover 任務詳情）</div>
+
+  <!-- ④ Modal — 刪除確認 -->
+  <div class="modal fade" id="caseDeleteModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>確認刪除</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">確定要刪除此任務嗎？<strong>此操作不可還原。</strong></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+          <button class="btn btn-danger btn-sm" data-bs-dismiss="modal">
+            <i class="bi bi-trash me-1"></i>確認刪除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ Offcanvas — 新增任務側邊面板 -->
+  <div class="offcanvas offcanvas-end" id="caseAddTaskPanel" tabindex="-1">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title"><i class="bi bi-plus-circle me-2 text-primary"></i>新增任務</h5>
+      <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="mb-3">
+        <label class="form-label fw-bold">任務名稱</label>
+        <input type="text" class="form-control" placeholder="輸入任務描述...">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-bold">優先級</label>
+        <select class="form-select">
+          <option>高優先級</option>
+          <option selected>中優先級</option>
+          <option>低優先級</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-bold">截止日期</label>
+        <input type="date" class="form-control">
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-bold">指派給</label>
+        <select class="form-select">
+          <option>前端組</option>
+          <option>後端組</option>
+          <option>設計組</option>
+        </select>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary flex-grow-1"
+                data-bs-dismiss="offcanvas"
+                onclick="new bootstrap.Toast(document.getElementById('caseToast')).show()">
+          <i class="bi bi-plus-circle me-1"></i>新增任務
+        </button>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ Toast — 任務完成通知 -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1200">
+    <div id="caseToast" class="toast bg-success text-white border-0" role="alert">
+      <div class="toast-body d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-check2-circle me-2"></i>任務已標記為完成！</span>
+        <button class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="08-content-components.html" class="btn btn-outline-secondary btn-sm">← 內容元件</a>
     <a href="10-utilities.html" class="btn btn-primary btn-sm">工具類別 →</a>

@@ -269,6 +269,210 @@
     </div>
   </div>
 
+  <!-- ── 綜合應用案例 ── -->
+  <h2 class="bs-section">🎯 綜合應用案例 — 線上課程列表頁</h2>
+  <p>以下是一個線上課程平台的列表頁，整合本章所有網格重點：<strong>容器→列→欄三層結構</strong>、<strong>六個響應式斷點</strong>、<strong>自動等寬欄（.col）</strong>、<strong>col-auto</strong>、<strong>巢狀網格</strong>，以及 <strong>row-cols 快速語法</strong>。</p>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>案例涵蓋重點：</strong>
+    ①&thinsp;container → row → col 三層結構 &emsp;②&thinsp;多斷點配置（col-12 col-md-6 col-xl-4）
+    &emsp;③&thinsp;.col 自動等寬 &emsp;④&thinsp;.col-auto 依內容寬度 &emsp;⑤&thinsp;巢狀 row &emsp;⑥&thinsp;row-cols 快速欄數設定
+  </div>
+
+  <div class="bs-demo">
+
+    <!-- ① 標題列：.col 自動等寬 + .col-auto 依內容寬度 -->
+    <div class="row align-items-center mb-3 g-2">
+      <div class="col">                       <!-- ③ 自動等寬，佔滿剩餘空間 -->
+        <h5 class="mb-0 fw-bold">📚 所有課程</h5>
+        <small class="text-muted">共 6 門課程</small>
+      </div>
+      <div class="col-auto">                  <!-- ④ 依內容寬度 -->
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control" placeholder="搜尋課程...">
+          <button class="btn btn-outline-secondary"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+      <div class="col-auto">                  <!-- ④ 依內容寬度 -->
+        <select class="form-select form-select-sm">
+          <option>全部分類</option>
+          <option>前端開發</option>
+          <option>後端開發</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ⑥ row-cols：手機 1 欄 → sm 2 欄 → xl 3 欄 -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+
+      <!-- 課程卡片 1：巢狀網格示範 ⑤ -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-primary">前端</span>
+              <span class="badge bg-success">初級</span>
+            </div>
+            <h6 class="card-title fw-bold">Bootstrap 5 完整課程</h6>
+            <!-- ⑤ 巢狀 row：在 card-body 內建立子網格 -->
+            <div class="row g-2 mt-2">
+              <div class="col-6">
+                <small class="text-muted"><i class="bi bi-clock me-1"></i>12 小時</small>
+              </div>
+              <div class="col-6">
+                <small class="text-muted"><i class="bi bi-people me-1"></i>1,240 人</small>
+              </div>
+              <div class="col-6">
+                <small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.8</small>
+              </div>
+              <div class="col-6">
+                <small class="text-muted"><i class="bi bi-camera-video me-1"></i>45 堂</small>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 1,290</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課程卡片 2 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-warning text-dark">CSS</span>
+              <span class="badge bg-info text-dark">中級</span>
+            </div>
+            <h6 class="card-title fw-bold">CSS Flexbox & Grid 實戰</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><small class="text-muted"><i class="bi bi-clock me-1"></i>8 小時</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-people me-1"></i>856 人</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.6</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-camera-video me-1"></i>32 堂</small></div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 990</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課程卡片 3 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-danger">JavaScript</span>
+              <span class="badge bg-secondary">高級</span>
+            </div>
+            <h6 class="card-title fw-bold">JavaScript ES6+ 進階應用</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><small class="text-muted"><i class="bi bi-clock me-1"></i>20 小時</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-people me-1"></i>2,103 人</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.9</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-camera-video me-1"></i>68 堂</small></div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 1,890</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課程卡片 4 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-primary">前端</span>
+              <span class="badge bg-success">初級</span>
+            </div>
+            <h6 class="card-title fw-bold">HTML5 語意化標籤實戰</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><small class="text-muted"><i class="bi bi-clock me-1"></i>5 小時</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-people me-1"></i>478 人</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.5</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-camera-video me-1"></i>22 堂</small></div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 690</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課程卡片 5 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-dark">React</span>
+              <span class="badge bg-info text-dark">中級</span>
+            </div>
+            <h6 class="card-title fw-bold">React 18 實戰開發入門</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><small class="text-muted"><i class="bi bi-clock me-1"></i>18 小時</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-people me-1"></i>1,567 人</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.7</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-camera-video me-1"></i>58 堂</small></div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 1,590</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課程卡片 6 -->
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-success">Node.js</span>
+              <span class="badge bg-secondary">高級</span>
+            </div>
+            <h6 class="card-title fw-bold">Node.js 後端 API 實戰</h6>
+            <div class="row g-2 mt-2">
+              <div class="col-6"><small class="text-muted"><i class="bi bi-clock me-1"></i>24 小時</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-people me-1"></i>932 人</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-star-fill text-warning me-1"></i>4.8</small></div>
+              <div class="col-6"><small class="text-muted"><i class="bi bi-camera-video me-1"></i>80 堂</small></div>
+            </div>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center bg-transparent">
+            <span class="fw-bold text-primary">NT$ 2,190</span>
+            <button class="btn btn-primary btn-sm">加入課程</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end row-cols -->
+
+    <!-- ② 多斷點配置：分頁 + 統計 -->
+    <div class="row g-2 mt-3 align-items-center">
+      <div class="col-12 col-md-6">
+        <small class="text-muted">顯示第 1–6 筆，共 24 門課程</small>
+      </div>
+      <div class="col-12 col-md-6 text-md-end">
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-secondary">上一頁</button>
+          <button class="btn btn-primary">1</button>
+          <button class="btn btn-outline-secondary">2</button>
+          <button class="btn btn-outline-secondary">3</button>
+          <button class="btn btn-outline-secondary">下一頁</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end bs-demo -->
+  <p class="bs-demo-label">↑ 線上課程列表頁完整渲染預覽（整合本章所有網格知識點）</p>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="01-getting-started.html" class="btn btn-outline-secondary btn-sm">← 快速開始</a>
     <a href="03-layout.html" class="btn btn-primary btn-sm">版面配置 →</a>

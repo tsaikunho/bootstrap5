@@ -271,6 +271,165 @@
     <span class="badge bg-danger py-2 px-3"><i class="bi bi-x-lg me-1"></i>IE 11（不支援）</span>
   </div>
 
+  <!-- ── 綜合應用案例 ── -->
+  <h2 class="bs-section">🎯 綜合應用案例 — 個人作品集首頁</h2>
+  <p>以下是整合本章所有知識點的完整 Bootstrap 5 頁面範本：<strong>HTML5 DOCTYPE</strong>、<strong>lang 屬性</strong>、<strong>charset</strong>、<strong>Viewport Meta</strong>、<strong>CSS/JS CDN 正確引入位置</strong>、<strong>Reboot 重置樣式</strong>，以及 <strong>Mobile First 設計原則</strong>的實際應用。</p>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>案例涵蓋重點：</strong>
+    ①&thinsp;HTML5 DOCTYPE 宣告 &emsp;②&thinsp;lang="zh-Hant" &emsp;③&thinsp;charset="UTF-8" &emsp;④&thinsp;Viewport Meta 標籤
+    &emsp;⑤&thinsp;Bootstrap CSS 置於 &lt;head&gt; &emsp;⑥&thinsp;JS Bundle 置於 &lt;/body&gt; 前 &emsp;⑦&thinsp;Reboot 自動重置樣式
+    &emsp;⑧&thinsp;Mobile First 響應式排版（手機 1 欄 → 桌機 3 欄）
+  </div>
+
+<pre class="bs-code">&lt;!DOCTYPE html&gt;                                            &lt;!-- ① HTML5 DOCTYPE --&gt;
+&lt;html lang="zh-Hant"&gt;                                      &lt;!-- ② lang 屬性：繁體中文 --&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;                                   &lt;!-- ③ 字元編碼 --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;  &lt;!-- ④ Viewport --&gt;
+  &lt;title&gt;陳小明 | 前端工程師&lt;/title&gt;
+
+  &lt;!-- ⑤ Bootstrap CSS — 置於 &lt;head&gt; 中，讓頁面渲染前就有樣式 --&gt;
+  &lt;link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"&gt;
+  &lt;link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ⑦ Reboot 已自動套用：font-size:1rem, line-height:1.5, box-sizing:border-box --&gt;
+
+  &lt;!-- 導覽列 --&gt;
+  &lt;nav class="navbar navbar-dark bg-dark sticky-top"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="navbar-brand fw-bold" href="#"&gt;陳小明&lt;/a&gt;
+      &lt;div class="d-flex gap-2"&gt;
+        &lt;a href="#skills" class="btn btn-outline-light btn-sm"&gt;技能&lt;/a&gt;
+        &lt;a href="#contact" class="btn btn-primary btn-sm"&gt;聯絡我&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- ⑧ Mobile First：先設計手機版（全寬 py-5），再向上擴展到桌機 --&gt;
+  &lt;header class="py-5 text-center text-white"
+          style="background:linear-gradient(135deg,#0d6efd,#6610f2)"&gt;
+    &lt;div class="container"&gt;
+      &lt;h1 class="display-4 fw-bold"&gt;Hi，我是陳小明 👋&lt;/h1&gt;
+      &lt;p class="lead opacity-75 mb-4"&gt;專注於 Bootstrap 5 的前端工程師&lt;/p&gt;
+      &lt;div class="d-flex justify-content-center flex-wrap gap-3"&gt;
+        &lt;a href="#works" class="btn btn-light btn-lg"&gt;
+          &lt;i class="bi bi-collection me-1"&gt;&lt;/i&gt;查看作品集
+        &lt;/a&gt;
+        &lt;a href="#contact" class="btn btn-outline-light btn-lg"&gt;
+          &lt;i class="bi bi-envelope me-1"&gt;&lt;/i&gt;聯絡我
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- 技能卡片：⑧ Mobile First — row-cols-1（手機）→ row-cols-md-3（桌機） --&gt;
+  &lt;section id="skills" class="container my-5"&gt;
+    &lt;h2 class="text-center mb-4"&gt;技能專長&lt;/h2&gt;
+    &lt;div class="row row-cols-1 row-cols-md-3 g-4"&gt;
+      &lt;div class="col"&gt;
+        &lt;div class="card text-center h-100 border-0 shadow-sm"&gt;
+          &lt;div class="card-body py-4"&gt;
+            &lt;i class="bi bi-bootstrap-fill text-primary" style="font-size:2.5rem"&gt;&lt;/i&gt;
+            &lt;h5 class="mt-3"&gt;Bootstrap 5&lt;/h5&gt;
+            &lt;p class="text-muted small"&gt;CDN 引入 · 版面設計 · 元件應用&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col"&gt;
+        &lt;div class="card text-center h-100 border-0 shadow-sm"&gt;
+          &lt;div class="card-body py-4"&gt;
+            &lt;i class="bi bi-filetype-html text-warning" style="font-size:2.5rem"&gt;&lt;/i&gt;
+            &lt;h5 class="mt-3"&gt;HTML5&lt;/h5&gt;
+            &lt;p class="text-muted small"&gt;語意化標籤 · DOCTYPE · 字元編碼&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col"&gt;
+        &lt;div class="card text-center h-100 border-0 shadow-sm"&gt;
+          &lt;div class="card-body py-4"&gt;
+            &lt;i class="bi bi-phone-fill text-success" style="font-size:2.5rem"&gt;&lt;/i&gt;
+            &lt;h5 class="mt-3"&gt;Mobile First&lt;/h5&gt;
+            &lt;p class="text-muted small"&gt;Viewport Meta · 響應式斷點設計&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 聯絡區塊 --&gt;
+  &lt;footer id="contact" class="bg-dark text-white py-4 text-center"&gt;
+    &lt;div class="container"&gt;
+      &lt;p class="mb-1"&gt;&lt;i class="bi bi-envelope-fill me-2"&gt;&lt;/i&gt;chen@example.com&lt;/p&gt;
+      &lt;small class="text-muted"&gt;© 2026 陳小明 · 由 Bootstrap 5.3.9 驅動&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- ⑥ Bootstrap JS Bundle — 置於 &lt;/body&gt; 前，不阻塞頁面渲染 --&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"&gt;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <div class="bs-demo p-0 overflow-hidden rounded">
+    <nav class="navbar navbar-dark bg-dark py-2">
+      <div class="container-fluid px-3">
+        <span class="navbar-brand fw-bold mb-0">陳小明</span>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-light btn-sm">技能</a>
+          <a href="#" class="btn btn-primary btn-sm">聯絡我</a>
+        </div>
+      </div>
+    </nav>
+    <div class="py-4 text-center text-white" style="background:linear-gradient(135deg,#0d6efd,#6610f2)">
+      <h3 class="fw-bold mb-1">Hi，我是陳小明 👋</h3>
+      <p class="mb-3 small opacity-75">專注於 Bootstrap 5 的前端工程師</p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="#" class="btn btn-light btn-sm"><i class="bi bi-collection me-1"></i>查看作品集</a>
+        <a href="#" class="btn btn-outline-light btn-sm"><i class="bi bi-envelope me-1"></i>聯絡我</a>
+      </div>
+    </div>
+    <div class="p-3 bg-white">
+      <h6 class="text-center mb-3">技能專長</h6>
+      <div class="row g-3">
+        <div class="col-4">
+          <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-2">
+              <i class="bi bi-bootstrap-fill text-primary fs-3"></i>
+              <div class="fw-bold small mt-1">Bootstrap 5</div>
+              <div class="text-muted" style="font-size:.7rem">CDN · 版面 · 元件</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-2">
+              <i class="bi bi-filetype-html fs-3 text-warning"></i>
+              <div class="fw-bold small mt-1">HTML5</div>
+              <div class="text-muted" style="font-size:.7rem">DOCTYPE · charset</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card text-center border-0 shadow-sm h-100">
+            <div class="card-body py-2">
+              <i class="bi bi-phone-fill fs-3 text-success"></i>
+              <div class="fw-bold small mt-1">Mobile First</div>
+              <div class="text-muted" style="font-size:.7rem">Viewport · 斷點</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="bg-dark text-white py-2 text-center">
+      <small><i class="bi bi-envelope-fill me-1"></i>chen@example.com · © 2026 · Bootstrap 5.3.9</small>
+    </footer>
+  </div>
+  <p class="bs-demo-label">↑ 個人作品集首頁完整渲染預覽（整合本章所有知識點）</p>
+
   <!-- Prev / Next -->
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="index.html" class="btn btn-outline-secondary btn-sm">← 目錄首頁</a>

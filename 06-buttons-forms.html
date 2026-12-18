@@ -307,6 +307,302 @@
     </div>
   </div>
 
+  <!-- ════════════════════════════════════════════════
+       綜合應用案例：會員註冊表單
+       涵蓋：① 實心/外框/尺寸按鈕  ② 按鈕群組（帳號類型）
+             ③ 文字/email/密碼/textarea/select 表單控制項
+             ④ checkbox / radio / switch
+             ⑤ 輸入群組（前綴/後綴圖示與按鈕）
+             ⑥ 浮動標籤  ⑦ 驗證狀態  ⑧ 水平表單版面
+  ════════════════════════════════════════════════ -->
+  <h2 class="bs-section">綜合應用案例：會員註冊表單</h2>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>本案例涵蓋：</strong>
+    <ol class="mb-0">
+      <li>① 實心按鈕（<code>btn-primary</code>）、外框按鈕（<code>btn-outline-*</code>）、按鈕尺寸（<code>btn-lg / btn-sm</code>）</li>
+      <li>② 按鈕群組（<code>btn-group</code>）作為帳號類型切換器</li>
+      <li>③ 文字輸入框、Email、密碼、Textarea、Select 等表單控制項（<code>form-control / form-select</code>）</li>
+      <li>④ 核取方塊（<code>form-check</code>）、單選按鈕（<code>radio</code>）、開關（<code>form-switch</code>）</li>
+      <li>⑤ 輸入群組（<code>input-group</code>）前綴圖示、後綴按鈕</li>
+      <li>⑥ 浮動標籤（<code>form-floating</code>）</li>
+      <li>⑦ 表單驗證狀態（<code>is-valid / is-invalid</code>）</li>
+      <li>⑧ 水平表單版面（<code>row + col-sm-2 col-form-label</code>）</li>
+    </ol>
+  </div>
+
+<pre class="bs-code">&lt;!-- ② 按鈕群組 — 帳號類型切換 --&gt;
+&lt;div class="btn-group w-100 mb-4" role="group"&gt;
+  &lt;input type="radio" class="btn-check" name="accountType" id="typePersonal" checked&gt;
+  &lt;label class="btn btn-outline-primary" for="typePersonal"&gt;個人帳號&lt;/label&gt;
+  &lt;input type="radio" class="btn-check" name="accountType" id="typeBusiness"&gt;
+  &lt;label class="btn btn-outline-primary" for="typeBusiness"&gt;企業帳號&lt;/label&gt;
+  &lt;input type="radio" class="btn-check" name="accountType" id="typeStudent"&gt;
+  &lt;label class="btn btn-outline-primary" for="typeStudent"&gt;學生帳號&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- ⑧ 水平表單 — 顯示名稱 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;顯示名稱&lt;/label&gt;
+  &lt;div class="col-sm-9"&gt;
+    &lt;!-- ⑤ 輸入群組前綴 --&gt;
+    &lt;div class="input-group"&gt;
+      &lt;span class="input-group-text"&gt;&lt;i class="bi bi-person-fill"&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;input type="text" class="form-control is-valid" value="王小明"&gt;
+      &lt;div class="valid-feedback"&gt;名稱可以使用！&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ⑥ 浮動標籤 — Email --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;電子信箱&lt;/label&gt;
+  &lt;div class="col-sm-9"&gt;
+    &lt;div class="form-floating"&gt;
+      &lt;input type="email" class="form-control is-invalid"
+             id="regEmail" placeholder="x" value="bad-email"&gt;
+      &lt;label for="regEmail"&gt;電子信箱&lt;/label&gt;
+      &lt;div class="invalid-feedback"&gt;請輸入有效的電子信箱地址。&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ⑤ 輸入群組後綴按鈕 — 密碼 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;密碼&lt;/label&gt;
+  &lt;div class="col-sm-9"&gt;
+    &lt;div class="input-group"&gt;
+      &lt;input type="password" class="form-control" id="regPwd" placeholder="至少 8 個字元"&gt;
+      &lt;button class="btn btn-outline-secondary" type="button"
+              onclick="togglePwd()"&gt;
+        &lt;i class="bi bi-eye"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ③ Select 下拉 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;所在地區&lt;/label&gt;
+  &lt;div class="col-sm-9"&gt;
+    &lt;select class="form-select"&gt;
+      &lt;option selected&gt;請選擇縣市...&lt;/option&gt;
+      &lt;option&gt;台北市&lt;/option&gt;&lt;option&gt;新北市&lt;/option&gt;
+      &lt;option&gt;台中市&lt;/option&gt;&lt;option&gt;高雄市&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ③ Textarea 自我介紹 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;自我介紹&lt;/label&gt;
+  &lt;div class="col-sm-9"&gt;
+    &lt;textarea class="form-control" rows="3" placeholder="簡單介紹自己..."&gt;&lt;/textarea&gt;
+    &lt;div class="form-text"&gt;最多 200 字。&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ④ Radio — 性別 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;性別&lt;/label&gt;
+  &lt;div class="col-sm-9 d-flex gap-3 align-items-center pt-2"&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" type="radio" name="gender" id="gMale" checked&gt;
+      &lt;label class="form-check-label" for="gMale"&gt;男&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" type="radio" name="gender" id="gFemale"&gt;
+      &lt;label class="form-check-label" for="gFemale"&gt;女&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" type="radio" name="gender" id="gOther"&gt;
+      &lt;label class="form-check-label" for="gOther"&gt;不公開&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ④ Checkbox 興趣 --&gt;
+&lt;div class="row mb-3"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;興趣標籤&lt;/label&gt;
+  &lt;div class="col-sm-9 pt-2"&gt;
+    &lt;div class="d-flex flex-wrap gap-2"&gt;
+      &lt;div class="form-check"&gt;&lt;input class="form-check-input" type="checkbox" id="i1" checked&gt;
+        &lt;label class="form-check-label" for="i1"&gt;程式開發&lt;/label&gt;&lt;/div&gt;
+      &lt;div class="form-check"&gt;&lt;input class="form-check-input" type="checkbox" id="i2"&gt;
+        &lt;label class="form-check-label" for="i2"&gt;UI/UX 設計&lt;/label&gt;&lt;/div&gt;
+      &lt;div class="form-check"&gt;&lt;input class="form-check-input" type="checkbox" id="i3" checked&gt;
+        &lt;label class="form-check-label" for="i3"&gt;資料科學&lt;/label&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ④ Switch 通知設定 --&gt;
+&lt;div class="row mb-4"&gt;
+  &lt;label class="col-sm-3 col-form-label"&gt;通知設定&lt;/label&gt;
+  &lt;div class="col-sm-9 pt-2"&gt;
+    &lt;div class="form-check form-switch mb-1"&gt;
+      &lt;input class="form-check-input" type="checkbox" role="switch" id="sw1" checked&gt;
+      &lt;label class="form-check-label" for="sw1"&gt;接收最新消息&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="form-check form-switch"&gt;
+      &lt;input class="form-check-input" type="checkbox" role="switch" id="sw2"&gt;
+      &lt;label class="form-check-label" for="sw2"&gt;接收行銷郵件&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ① 按鈕尺寸 — 操作按鈕列 --&gt;
+&lt;div class="d-flex gap-2"&gt;
+  &lt;button class="btn btn-primary btn-lg flex-grow-1"&gt;
+    &lt;i class="bi bi-person-check-fill me-1"&gt;&lt;/i&gt;立即註冊
+  &lt;/button&gt;
+  &lt;button class="btn btn-outline-secondary"&gt;取消&lt;/button&gt;
+  &lt;a href="#" class="btn btn-link btn-sm align-self-center"&gt;已有帳號？登入&lt;/a&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="p-3 border rounded">
+      <h5 class="mb-4 fw-bold"><i class="bi bi-person-plus-fill text-primary me-2"></i>建立新帳號</h5>
+
+      <!-- ② 按鈕群組 — 帳號類型 -->
+      <div class="mb-4">
+        <label class="form-label text-secondary small fw-bold">選擇帳號類型</label>
+        <div class="btn-group w-100" role="group">
+          <input type="radio" class="btn-check" name="demoAccountType" id="demoTypePersonal" checked>
+          <label class="btn btn-outline-primary" for="demoTypePersonal"><i class="bi bi-person me-1"></i>個人帳號</label>
+          <input type="radio" class="btn-check" name="demoAccountType" id="demoTypeBusiness">
+          <label class="btn btn-outline-primary" for="demoTypeBusiness"><i class="bi bi-building me-1"></i>企業帳號</label>
+          <input type="radio" class="btn-check" name="demoAccountType" id="demoTypeStudent">
+          <label class="btn btn-outline-primary" for="demoTypeStudent"><i class="bi bi-mortarboard me-1"></i>學生帳號</label>
+        </div>
+      </div>
+
+      <!-- ⑧ 水平表單 + ⑤ 輸入群組 + ⑦ 驗證 -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">顯示名稱</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+            <input type="text" class="form-control is-valid" value="王小明">
+            <div class="valid-feedback">名稱可以使用！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑥ 浮動標籤 + ⑦ is-invalid -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">電子信箱</label>
+        <div class="col-sm-9">
+          <div class="form-floating">
+            <input type="email" class="form-control is-invalid" id="demoRegEmail" placeholder="x" value="bad-email">
+            <label for="demoRegEmail">電子信箱</label>
+            <div class="invalid-feedback">請輸入有效的電子信箱地址。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑤ 輸入群組後綴按鈕 -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">密碼</label>
+        <div class="col-sm-9">
+          <div class="input-group">
+            <input type="password" class="form-control" id="demoRegPwd" placeholder="至少 8 個字元">
+            <button class="btn btn-outline-secondary" type="button"
+                    onclick="this.previousElementSibling.type=this.previousElementSibling.type==='password'?'text':'password'">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ Select -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">所在地區</label>
+        <div class="col-sm-9">
+          <select class="form-select">
+            <option selected>請選擇縣市...</option>
+            <option>台北市</option>
+            <option>新北市</option>
+            <option>台中市</option>
+            <option>高雄市</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ③ Textarea -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">自我介紹</label>
+        <div class="col-sm-9">
+          <textarea class="form-control" rows="2" placeholder="簡單介紹自己..."></textarea>
+          <div class="form-text">最多 200 字。</div>
+        </div>
+      </div>
+
+      <!-- ④ Radio 性別 -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">性別</label>
+        <div class="col-sm-9 d-flex gap-3 align-items-center pt-2">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="demoGender" id="demoGMale" checked>
+            <label class="form-check-label" for="demoGMale">男</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="demoGender" id="demoGFemale">
+            <label class="form-check-label" for="demoGFemale">女</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="demoGender" id="demoGOther">
+            <label class="form-check-label" for="demoGOther">不公開</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ Checkbox 興趣標籤 -->
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label">興趣標籤</label>
+        <div class="col-sm-9 d-flex flex-wrap gap-3 pt-2">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="demoI1" checked>
+            <label class="form-check-label" for="demoI1">程式開發</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="demoI2">
+            <label class="form-check-label" for="demoI2">UI/UX 設計</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="demoI3" checked>
+            <label class="form-check-label" for="demoI3">資料科學</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ Switch 通知設定 -->
+      <div class="row mb-4">
+        <label class="col-sm-3 col-form-label">通知設定</label>
+        <div class="col-sm-9 pt-2">
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" role="switch" id="demoSw1" checked>
+            <label class="form-check-label" for="demoSw1">接收最新消息與更新通知</label>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="demoSw2">
+            <label class="form-check-label" for="demoSw2">接收行銷與促銷郵件</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ① 多尺寸按鈕列 -->
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button class="btn btn-primary btn-lg flex-grow-1">
+          <i class="bi bi-person-check-fill me-1"></i>立即註冊
+        </button>
+        <button class="btn btn-outline-secondary">取消</button>
+        <a href="#" class="btn btn-link btn-sm">已有帳號？登入</a>
+      </div>
+    </div>
+  </div>
+  <div class="bs-demo-label">案例：會員註冊表單（涵蓋實心/外框/尺寸按鈕、btn-group、form-control/select/textarea、checkbox/radio/switch、input-group、form-floating、is-valid/is-invalid、水平表單版面）</div>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="05-colors.html" class="btn btn-outline-secondary btn-sm">← 色彩系統</a>
     <a href="07-nav-components.html" class="btn btn-primary btn-sm">導覽元件 →</a>

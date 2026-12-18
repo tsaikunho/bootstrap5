@@ -358,6 +358,270 @@
     </div>
   </div>
 
+  <!-- ════════════════════════════════════════════════
+       綜合應用案例：使用者個人資料頁
+       涵蓋：① 間距 m-*/p-* ② 顯示 d-none d-md-block
+             ③ Flex 工具   ④ Position（頭像在線/通知徽章）
+             ⑤ 尺寸 w-*/h-* ⑥ Border（圓形/膠囊/邊框色）
+             ⑦ overflow text-truncate ⑧ shadow + opacity
+  ════════════════════════════════════════════════ -->
+  <h2 class="bs-section">綜合應用案例：使用者個人資料頁</h2>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>本案例涵蓋：</strong>
+    <ol class="mb-0">
+      <li>① <code>m-* / p-*</code> 間距工具（卡片內距、區塊間距、mx-auto 置中）</li>
+      <li>② <code>d-none d-md-block / d-block d-md-none</code> 響應式顯示（統計列在手機隱藏）</li>
+      <li>③ <code>d-flex + justify-content-* + align-items-* + flex-grow-1 + gap-*</code> Flex 佈局</li>
+      <li>④ <code>position-relative / position-absolute + top-0 start-100 translate-middle</code> 頭像在線徽章</li>
+      <li>⑤ <code>w-100 / w-auto / w-75</code>（進度列、按鈕全寬），<code>h-*</code>（頭像高度）</li>
+      <li>⑥ <code>rounded-circle</code>（圓形頭像）、<code>rounded-pill</code>（技能標籤）、<code>border-*</code>（卡片邊框）</li>
+      <li>⑦ <code>text-truncate</code>（訊息預覽省略）+ <code>overflow-hidden</code></li>
+      <li>⑧ <code>shadow / shadow-sm</code>（卡片陰影）、<code>opacity-75</code>（次要資訊）</li>
+    </ol>
+  </div>
+
+<pre class="bs-code">&lt;div class="row g-4"&gt;
+
+  &lt;!-- ① p-4 ④ position-relative — 左欄個人資料 --&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card shadow text-center p-4"&gt;
+
+      &lt;!-- ④ 頭像 + 在線徽章（position-absolute） --&gt;
+      &lt;div class="position-relative d-inline-block mx-auto mb-3"&gt;
+        &lt;!-- ⑥ rounded-circle ⑤ w-auto --&gt;
+        &lt;div class="bg-primary rounded-circle mx-auto d-flex align-items-center
+                    justify-content-center text-white fw-bold"
+             style="width:80px;height:80px;font-size:1.8rem"&gt;W&lt;/div&gt;
+        &lt;!-- ⑧ 在線狀態徽章 --&gt;
+        &lt;span class="position-absolute bottom-0 end-0
+                     bg-success border border-white rounded-circle"
+              style="width:16px;height:16px"&gt;&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;h5 class="mb-1"&gt;王小明&lt;/h5&gt;
+      &lt;p class="text-muted small mb-3 opacity-75"&gt;全端工程師 · 台北市&lt;/p&gt;
+
+      &lt;!-- ② d-none d-md-flex — 統計列（手機隱藏） --&gt;
+      &lt;div class="d-none d-md-flex justify-content-around border-top border-bottom py-3 mb-3"&gt;
+        &lt;div&gt;&lt;div class="fw-bold"&gt;128&lt;/div&gt;&lt;div class="small text-muted"&gt;文章&lt;/div&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;div class="fw-bold"&gt;3.2k&lt;/div&gt;&lt;div class="small text-muted"&gt;追蹤者&lt;/div&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;div class="fw-bold"&gt;410&lt;/div&gt;&lt;div class="small text-muted"&gt;追蹤中&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- ⑥ rounded-pill 技能標籤 --&gt;
+      &lt;div class="d-flex flex-wrap gap-1 justify-content-center mb-3"&gt;
+        &lt;span class="badge bg-primary rounded-pill"&gt;React&lt;/span&gt;
+        &lt;span class="badge bg-success rounded-pill"&gt;Node.js&lt;/span&gt;
+        &lt;span class="badge bg-info text-dark rounded-pill"&gt;Vue&lt;/span&gt;
+        &lt;span class="badge bg-warning text-dark rounded-pill"&gt;TypeScript&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;!-- ⑤ w-100 按鈕全寬 --&gt;
+      &lt;button class="btn btn-primary w-100 mb-2"&gt;追蹤&lt;/button&gt;
+      &lt;button class="btn btn-outline-secondary w-100"&gt;傳送訊息&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 右欄 --&gt;
+  &lt;div class="col-md-8"&gt;
+
+    &lt;!-- ⑧ shadow-sm 技能進度 --&gt;
+    &lt;div class="card shadow-sm mb-4 p-3"&gt;
+      &lt;h6 class="fw-bold mb-3"&gt;技能熟練度&lt;/h6&gt;
+      &lt;div class="d-flex align-items-center gap-2 mb-2"&gt;
+        &lt;span class="w-auto" style="min-width:80px"&gt;React&lt;/span&gt;
+        &lt;!-- ⑤ w-100 進度列全寬 --&gt;
+        &lt;div class="progress flex-grow-1" style="height:8px"&gt;
+          &lt;div class="progress-bar bg-primary" style="width:92%"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;span class="small text-muted"&gt;92%&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- ⑦ text-truncate 訊息預覽 --&gt;
+    &lt;div class="card shadow-sm p-3"&gt;
+      &lt;h6 class="fw-bold mb-2"&gt;最近訊息&lt;/h6&gt;
+      &lt;ul class="list-group list-group-flush"&gt;
+        &lt;li class="list-group-item px-0"&gt;
+          &lt;div class="d-flex gap-2 align-items-center overflow-hidden"&gt;
+            &lt;div class="bg-secondary rounded-circle flex-shrink-0"
+                 style="width:36px;height:36px"&gt;&lt;/div&gt;
+            &lt;div class="overflow-hidden"&gt;
+              &lt;div class="fw-bold small"&gt;張老師&lt;/div&gt;
+              &lt;!-- ⑦ text-truncate --&gt;
+              &lt;div class="text-muted small text-truncate"
+                   style="max-width:200px"&gt;
+                你好！我想詢問關於 React Hooks 的問題，請問有時間嗎？
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <div class="row g-3">
+
+      <!-- ① p-3/p-4 左欄 -->
+      <div class="col-md-4">
+        <div class="card shadow text-center p-4">
+
+          <!-- ④ position-relative 頭像 + 在線徽章 -->
+          <div class="position-relative d-inline-block mx-auto mb-3">
+            <!-- ⑥ rounded-circle ⑤ sizing -->
+            <div class="bg-primary rounded-circle mx-auto d-flex align-items-center justify-content-center text-white fw-bold"
+                 style="width:80px;height:80px;font-size:1.8rem">W</div>
+            <!-- ④ position-absolute 在線徽章 -->
+            <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle"
+                  style="width:16px;height:16px"></span>
+          </div>
+
+          <h5 class="mb-1">王小明</h5>
+          <!-- ⑧ opacity-75 次要文字 -->
+          <p class="text-muted small mb-3 opacity-75">全端工程師 · 台北市</p>
+
+          <!-- ② d-none d-md-flex 統計列（手機隱藏） -->
+          <div class="d-none d-md-flex justify-content-around border-top border-bottom py-2 mb-3">
+            <div><div class="fw-bold">128</div><div class="small text-muted">文章</div></div>
+            <div><div class="fw-bold">3.2k</div><div class="small text-muted">追蹤者</div></div>
+            <div><div class="fw-bold">410</div><div class="small text-muted">追蹤中</div></div>
+          </div>
+
+          <!-- ② d-flex d-md-none 手機版精簡統計 -->
+          <div class="d-flex d-md-none justify-content-center gap-4 mb-3 small text-muted">
+            <span>128 文章</span><span>3.2k 追蹤</span>
+          </div>
+
+          <!-- ⑥ rounded-pill 技能標籤 ③ d-flex flex-wrap gap-1 -->
+          <div class="d-flex flex-wrap gap-1 justify-content-center mb-3">
+            <span class="badge bg-primary rounded-pill">React</span>
+            <span class="badge bg-success rounded-pill">Node.js</span>
+            <span class="badge bg-info text-dark rounded-pill">Vue</span>
+            <span class="badge bg-warning text-dark rounded-pill">TypeScript</span>
+            <span class="badge bg-secondary rounded-pill">Docker</span>
+          </div>
+
+          <!-- ⑤ w-100 按鈕全寬 ① mb-2 間距 -->
+          <button class="btn btn-primary w-100 mb-2">
+            <i class="bi bi-person-plus me-1"></i>追蹤
+          </button>
+          <button class="btn btn-outline-secondary w-100">
+            <i class="bi bi-chat-dots me-1"></i>傳送訊息
+          </button>
+        </div>
+      </div>
+
+      <!-- 右欄 ① g-3 mt-0 -->
+      <div class="col-md-8">
+
+        <!-- ⑧ shadow-sm 技能進度 -->
+        <div class="card shadow-sm mb-3 p-3">
+          <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-primary me-2"></i>技能熟練度</h6>
+          <!-- ③ d-flex align-items-center gap-2 ⑤ flex-grow-1 -->
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="min-width:90px;font-size:.85rem">React</span>
+            <div class="progress flex-grow-1" style="height:7px">
+              <div class="progress-bar bg-primary" style="width:92%"></div>
+            </div>
+            <span class="small text-muted">92%</span>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="min-width:90px;font-size:.85rem">Node.js</span>
+            <div class="progress flex-grow-1" style="height:7px">
+              <div class="progress-bar bg-success" style="width:85%"></div>
+            </div>
+            <span class="small text-muted">85%</span>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span style="min-width:90px;font-size:.85rem">TypeScript</span>
+            <div class="progress flex-grow-1" style="height:7px">
+              <div class="progress-bar bg-warning" style="width:78%"></div>
+            </div>
+            <span class="small text-muted">78%</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span style="min-width:90px;font-size:.85rem">Docker</span>
+            <div class="progress flex-grow-1" style="height:7px">
+              <div class="progress-bar bg-info" style="width:60%"></div>
+            </div>
+            <span class="small text-muted">60%</span>
+          </div>
+        </div>
+
+        <!-- ⑦ text-truncate 最近訊息 -->
+        <div class="card shadow-sm mb-3">
+          <div class="card-header fw-bold small py-2">
+            <i class="bi bi-chat-left-dots me-1 text-primary"></i>最近訊息
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item py-2">
+              <!-- ③ d-flex gap-2 ⑦ overflow-hidden -->
+              <div class="d-flex gap-2 align-items-center overflow-hidden">
+                <div class="bg-primary rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center text-white small fw-bold"
+                     style="width:36px;height:36px">張</div>
+                <div class="overflow-hidden flex-grow-1">
+                  <div class="fw-bold small d-flex justify-content-between">
+                    <span>張老師</span>
+                    <span class="text-muted fw-normal" style="font-size:.75rem">2 分鐘前</span>
+                  </div>
+                  <!-- ⑦ text-truncate 長訊息省略 -->
+                  <div class="text-muted text-truncate" style="font-size:.8rem">
+                    你好！我想詢問關於 React Hooks 的問題，請問有時間嗎？可以在線上討論一下...
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="list-group-item py-2">
+              <div class="d-flex gap-2 align-items-center overflow-hidden">
+                <div class="bg-success rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center text-white small fw-bold"
+                     style="width:36px;height:36px">李</div>
+                <div class="overflow-hidden flex-grow-1">
+                  <div class="fw-bold small d-flex justify-content-between">
+                    <span>李小華</span>
+                    <span class="text-muted fw-normal" style="font-size:.75rem">昨天</span>
+                  </div>
+                  <div class="text-muted text-truncate" style="font-size:.8rem">
+                    謝謝你上次幫我 review 程式碼，真的學到很多東西，特別是關於非同步的部分！
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ⑧ shadow + opacity 近期動態 -->
+        <div class="card shadow-sm">
+          <div class="card-header fw-bold small py-2">
+            <i class="bi bi-activity me-1 text-success"></i>近期動態
+          </div>
+          <div class="card-body py-2">
+            <div class="d-flex gap-2 mb-2 align-items-start">
+              <i class="bi bi-file-earmark-code text-primary mt-1"></i>
+              <div>
+                <div style="font-size:.85rem">發表了文章《Bootstrap 5 完整指南》</div>
+                <!-- ⑧ opacity-75 -->
+                <div class="text-muted opacity-75" style="font-size:.75rem">3 小時前 · 48 個讚</div>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-start">
+              <i class="bi bi-git text-warning mt-1"></i>
+              <div>
+                <div style="font-size:.85rem">在 GitHub 推送了 12 個 commits</div>
+                <div class="text-muted opacity-75" style="font-size:.75rem">昨天 · react-hooks-demo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="bs-demo-label">案例：使用者個人資料頁（涵蓋 m-*/p-* 間距、d-none d-md-block 響應式顯示、Flex 佈局工具、position-absolute 在線徽章、w-*/h-* 尺寸、rounded-circle/pill 邊框、text-truncate 溢出、shadow+opacity 效果）</div>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="09-interactive.html" class="btn btn-outline-secondary btn-sm">← 互動元件</a>
     <a href="index.html" class="btn btn-primary btn-sm">回到目錄 →</a>

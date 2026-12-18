@@ -217,6 +217,172 @@
     <p class="small text-muted mt-1"><code>.justify-content-center</code> — 兩個 col-3 置中排列</p>
   </div>
 
+  <!-- ── 綜合應用案例 ── -->
+  <h2 class="bs-section">🎯 綜合應用案例 — 雜誌風格部落格首頁</h2>
+  <p>以下是一個雜誌風格的部落格首頁，整合本章所有版面配置重點：<strong>容器種類</strong>（container / container-fluid）、<strong>Gutters 間距</strong>、<strong>欄位偏移 Offset</strong>、<strong>欄位排序 Order</strong>，以及<strong>垂直與水平對齊</strong>。</p>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>案例涵蓋重點：</strong>
+    ①&thinsp;container-fluid（全寬 Banner）vs container（內容限寬）&emsp;②&thinsp;g-4 / gx-5 / gy-2 間距設定
+    &emsp;③&thinsp;offset-md-3（欄位偏移置中）&emsp;④&thinsp;order-md-first / order-md-last（響應式排序）
+    &emsp;⑤&thinsp;align-items-center（垂直置中）&emsp;⑥&thinsp;justify-content-center（水平置中）
+  </div>
+
+  <div class="bs-demo p-0 overflow-hidden rounded">
+
+    <!-- ① container-fluid：全寬橫幅 Banner -->
+    <div class="container-fluid bg-dark text-white py-4 px-4">
+      <div class="row align-items-center g-3">   <!-- ⑤ align-items-center 垂直置中 -->
+        <div class="col-12 col-md-7">
+          <span class="badge bg-primary mb-2">置頂報導</span>
+          <h3 class="fw-bold mb-1">Bootstrap 5 完整教學：從入門到精通</h3>
+          <p class="text-muted mb-3">涵蓋網格系統、版面配置、元件應用，12 小時課程帶你徹底掌握最新版本。</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-primary btn-sm">立即閱讀</button>
+            <button class="btn btn-outline-light btn-sm">加入書籤</button>
+          </div>
+        </div>
+        <!-- ④ 手機時 order-first，讓圖片顯示在文字上方 -->
+        <div class="col-12 col-md-5 order-first order-md-last text-center">
+          <div class="bg-primary bg-gradient rounded p-3 d-inline-block">
+            <i class="bi bi-bootstrap-fill text-white" style="font-size:4rem"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ① container：有限制最大寬度的內容區 -->
+    <div class="container py-4">
+
+      <!-- 熱門標籤列 — ⑥ justify-content-center 水平置中 -->
+      <div class="row justify-content-center mb-4">
+        <div class="col-auto">   <!-- col-auto 依內容寬度 -->
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <span class="badge bg-primary py-2 px-3">Bootstrap</span>
+            <span class="badge bg-secondary py-2 px-3">CSS</span>
+            <span class="badge bg-success py-2 px-3">HTML</span>
+            <span class="badge bg-warning text-dark py-2 px-3">JavaScript</span>
+            <span class="badge bg-info text-dark py-2 px-3">React</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主要內容：② g-4 均等間距 -->
+      <div class="row g-4">
+
+        <!-- 主文章區（8欄） -->
+        <div class="col-12 col-md-8">
+          <h5 class="fw-bold border-bottom pb-2 mb-3">最新文章</h5>
+
+          <!-- 文章列表：② gx-3 gy-3 分開設定水平/垂直間距 -->
+          <div class="row gx-3 gy-3">
+
+            <!-- 文章卡片 1 -->
+            <div class="col-12 col-sm-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <span class="badge bg-primary mb-2">網格系統</span>
+                  <h6 class="card-title fw-bold">深入理解 Bootstrap 12 欄網格</h6>
+                  <p class="card-text small text-muted">從基礎到進階，掌握響應式版面設計的核心技術。</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <small class="text-muted">2026-12-15</small>
+                  <a href="#" class="btn btn-outline-primary btn-sm">閱讀</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 文章卡片 2 -->
+            <div class="col-12 col-sm-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <span class="badge bg-success mb-2">版面配置</span>
+                  <h6 class="card-title fw-bold">Gutters 間距完整指南</h6>
+                  <p class="card-text small text-muted">g-*、gx-*、gy-* 的差異與最佳實踐。</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <small class="text-muted">2026-12-10</small>
+                  <a href="#" class="btn btn-outline-primary btn-sm">閱讀</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 文章卡片 3 -->
+            <div class="col-12 col-sm-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <span class="badge bg-warning text-dark mb-2">排序技巧</span>
+                  <h6 class="card-title fw-bold">Order Class 響應式欄位排序</h6>
+                  <p class="card-text small text-muted">在手機與桌機顯示不同的視覺排列順序。</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <small class="text-muted">2026-12-05</small>
+                  <a href="#" class="btn btn-outline-primary btn-sm">閱讀</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 文章卡片 4 -->
+            <div class="col-12 col-sm-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <span class="badge bg-info text-dark mb-2">對齊</span>
+                  <h6 class="card-title fw-bold">Flexbox 對齊：垂直 + 水平</h6>
+                  <p class="card-text small text-muted">align-items 與 justify-content 完整解析。</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <small class="text-muted">2026-12-01</small>
+                  <a href="#" class="btn btn-outline-primary btn-sm">閱讀</a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end row gx-3 gy-3 -->
+        </div><!-- end col-md-8 -->
+
+        <!-- 側邊欄（4欄）：④ 手機時 order-first，讓側邊欄移到內容下方 -->
+        <div class="col-12 col-md-4 order-last">
+          <div class="card border-0 bg-light">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3"><i class="bi bi-fire text-danger me-1"></i>熱門文章</h6>
+              <ul class="list-unstyled mb-0">
+                <li class="d-flex justify-content-between align-items-start py-2 border-bottom">
+                  <a href="#" class="text-decoration-none text-dark small">Bootstrap 5 Flexbox 完整指南</a>
+                  <span class="badge bg-danger ms-2">熱</span>
+                </li>
+                <li class="d-flex justify-content-between align-items-start py-2 border-bottom">
+                  <a href="#" class="text-decoration-none text-dark small">CSS Grid vs Bootstrap Grid</a>
+                  <span class="badge bg-primary ms-2">新</span>
+                </li>
+                <li class="d-flex justify-content-between align-items-start py-2">
+                  <a href="#" class="text-decoration-none text-dark small">響應式設計最佳實踐 2026</a>
+                  <span class="badge bg-success ms-2">薦</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end row g-4 -->
+
+      <!-- ③ offset：訂閱欄使用 offset-md-3 置中顯示 -->
+      <div class="row mt-4">
+        <div class="col-12 col-md-6 offset-md-3">   <!-- ③ offset-md-3 偏移 3 欄達到置中效果 -->
+          <div class="card border-primary text-center p-3">
+            <h6 class="fw-bold mb-1">📧 訂閱電子報</h6>
+            <p class="small text-muted mb-2">每週精選文章直送信箱，不錯過任何更新。</p>
+            <div class="input-group input-group-sm">
+              <input type="email" class="form-control" placeholder="your@email.com">
+              <button class="btn btn-primary">訂閱</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end container -->
+  </div><!-- end bs-demo -->
+  <p class="bs-demo-label">↑ 雜誌風格部落格首頁完整渲染預覽（整合本章所有版面配置知識點）</p>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="02-grid-system.html" class="btn btn-outline-secondary btn-sm">← 網格系統</a>
     <a href="04-typography.html" class="btn btn-primary btn-sm">文字排版 →</a>

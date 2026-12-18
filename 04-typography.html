@@ -268,6 +268,131 @@
     </tbody>
   </table>
 
+  <!-- ── 綜合應用案例 ── -->
+  <h2 class="bs-section">🎯 綜合應用案例 — 技術部落格文章頁</h2>
+  <p>以下是一篇完整的技術部落格文章，整合本章所有文字排版重點：<strong>各級標題</strong>、<strong>展示型標題</strong>、<strong>引導段落 .lead</strong>、<strong>所有行內元素</strong>、<strong>文字工具類別</strong>（對齊、轉換、粗細、裝飾）、<strong>清單樣式</strong>，以及 <strong>Blockquote 引言</strong>。</p>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>案例涵蓋重點：</strong>
+    ①&thinsp;h1~h4 各級標題 &emsp;②&thinsp;.display-4 展示型標題 &emsp;③&thinsp;.lead 引導段落
+    &emsp;④&thinsp;mark / del / ins / strong / em / abbr 行內元素 &emsp;⑤&thinsp;text-center / text-uppercase / fw-bold 等工具
+    &emsp;⑥&thinsp;.list-unstyled / .list-inline 清單 &emsp;⑦&thinsp;blockquote 引言
+  </div>
+
+  <div class="bs-demo" style="max-width:720px">
+
+    <!-- ② 展示型標題 + 文章元資訊 -->
+    <div class="text-center mb-4">
+      <span class="badge bg-primary mb-2">前端開發</span>
+      <h1 class="display-4 fw-bold lh-sm">Bootstrap 5 網格系統深入解析</h1>  <!-- ② display-4 -->
+      <p class="text-muted mt-2">
+        <i class="bi bi-person-fill me-1"></i>陳小明
+        <span class="mx-2">·</span>
+        <i class="bi bi-calendar3 me-1"></i>2026 年 12 月 18 日
+        <span class="mx-2">·</span>
+        <i class="bi bi-clock me-1"></i>8 分鐘閱讀
+      </p>
+      <!-- ⑥ list-inline 水平標籤列 -->
+      <ul class="list-inline mb-0">
+        <li class="list-inline-item"><span class="badge bg-secondary">Bootstrap</span></li>
+        <li class="list-inline-item"><span class="badge bg-secondary">CSS</span></li>
+        <li class="list-inline-item"><span class="badge bg-secondary">響應式設計</span></li>
+      </ul>
+    </div>
+
+    <!-- ③ .lead 引導段落 -->
+    <p class="lead">
+      Bootstrap 5 的網格系統是響應式設計的基石，透過 12 欄 Flexbox 架構與 6 個斷點，
+      讓你不需要寫一行 CSS 就能建立適應所有裝置的版面。
+    </p>  <!-- ③ lead -->
+
+    <hr>
+
+    <!-- ① h2 節標題 + ④ 行內元素 -->
+    <h2>為什麼選擇 Bootstrap 5？</h2>  <!-- ① h2 -->
+    <p>Bootstrap 5 在 2021 年正式發布，帶來了幾項重大改進。首先是<strong>移除 jQuery 依賴</strong>，改用<em>原生 JavaScript</em>實作，讓頁面載入速度更快。其次是引入了 <mark>CSS Custom Properties（自訂屬性）</mark>，讓主題客製化變得更加靈活。</p>
+
+    <p>值得注意的是，Bootstrap 4 的部分寫法已被<del>廢棄（deprecated）</del>，開發者需要更新為新的語法。新版本同時也<ins>新增了 Offcanvas 元件</ins>，讓行動端的導覽體驗大幅提升。</p>
+
+    <!-- ① h3 子節標題 -->
+    <h3>斷點系統一覽</h3>  <!-- ① h3 -->
+    <p>Bootstrap 5 提供六個響應式斷點，從 <abbr title="Extra Small，小於 576px">xs</abbr> 到 <abbr title="Extra Extra Large，大於等於 1400px">xxl</abbr>，涵蓋所有主流裝置。每個斷點都有對應的 <code>col-{bp}-{n}</code> 語法。</p>
+
+    <!-- ⑦ Blockquote 引言 -->
+    <blockquote class="blockquote border-start border-primary border-4 ps-3 my-4">
+      <p class="mb-1">「優秀的版面設計不是巧合，而是對斷點與容器的精確掌握。」</p>
+      <footer class="blockquote-footer">Bootstrap 設計哲學，<cite title="Bootstrap Docs">官方文件</cite></footer>
+    </blockquote>
+
+    <!-- ① h4 + ⑤ 文字對齊工具 -->
+    <h4>核心學習要點</h4>  <!-- ① h4 -->
+
+    <!-- ⑤ text-uppercase + fw-semibold -->
+    <p class="text-uppercase fw-semibold text-primary" style="letter-spacing:.05em">
+      <small>本章重點摘要</small>
+    </p>
+
+    <!-- ⑥ list-unstyled 無符號清單 -->
+    <ul class="list-unstyled">  <!-- ⑥ list-unstyled -->
+      <li class="d-flex align-items-start gap-2 mb-2">
+        <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+        <span>掌握 <strong>container → row → col</strong> 三層結構，這是所有版面的基礎。</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2">
+        <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+        <span>理解 <strong>Mobile First</strong> 原則：先設計手機版，再向上擴展到桌機。</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2">
+        <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+        <span>活用 <strong>row-cols-*</strong> 快速語法，省去在每個 col 上重複設定斷點的麻煩。</span>
+      </li>
+      <li class="d-flex align-items-start gap-2 mb-2">
+        <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+        <span>使用 <strong>Gutters（g-*, gx-*, gy-*）</strong>精確控制欄位間距，避免版面過於擁擠。</span>
+      </li>
+      <li class="d-flex align-items-start gap-2">
+        <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+        <span>善用 <strong>offset</strong> 與 <strong>order</strong>，實現更細緻的版面控制，不需要額外 CSS。</span>
+      </li>
+    </ul>
+
+    <!-- ⑤ 文字粗細示範 + 行高 -->
+    <h4 class="mt-4">字型與行距說明</h4>
+    <div class="row g-2 mt-1">
+      <div class="col-sm-6">
+        <div class="p-3 border rounded">
+          <p class="fw-bold mb-1">fw-bold（700）：重點強調</p>       <!-- ⑤ fw-bold -->
+          <p class="fw-semibold mb-1">fw-semibold（600）：次要強調</p>
+          <p class="fw-medium mb-1">fw-medium（500）：中等粗細</p>
+          <p class="fw-normal mb-1">fw-normal（400）：一般正文</p>
+          <p class="fw-light mb-0 fst-italic">fw-light + fst-italic：細字斜體</p>  <!-- ⑤ fst-italic -->
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="p-3 border rounded h-100">
+          <p class="lh-1 mb-2 small">lh-1：行高 1，適合大標題<br>讓視覺更緊湊集中</p>  <!-- ⑤ lh-1 -->
+          <p class="lh-sm mb-2 small">lh-sm：行高 1.25，小元件<br>適合標籤說明文字</p>
+          <p class="lh-base mb-2 small">lh-base：行高 1.5（預設）<br>正文最佳閱讀行距</p>
+          <p class="lh-lg mb-0 small">lh-lg：行高 2，詩詞或<br>強調需要留白的場合</p>  <!-- ⑤ lh-lg -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ 文字裝飾 + text-end 對齊 -->
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+      <!-- ⑤ text-decoration-none -->
+      <div class="d-flex gap-3">
+        <a href="#" class="text-decoration-none"><i class="bi bi-hand-thumbs-up me-1"></i>有幫助 (128)</a>
+        <a href="#" class="text-decoration-none"><i class="bi bi-chat me-1"></i>留言 (24)</a>
+        <a href="#" class="text-decoration-none"><i class="bi bi-share me-1"></i>分享</a>
+      </div>
+      <!-- ⑤ text-end -->
+      <small class="text-muted text-decoration-line-through">舊版本</small>  <!-- ⑤ text-decoration-line-through -->
+    </div>
+
+  </div><!-- end bs-demo -->
+  <p class="bs-demo-label">↑ 技術部落格文章頁完整渲染預覽（整合本章所有文字排版知識點）</p>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="03-layout.html" class="btn btn-outline-secondary btn-sm">← 版面配置</a>
     <a href="05-colors.html" class="btn btn-primary btn-sm">色彩系統 →</a>

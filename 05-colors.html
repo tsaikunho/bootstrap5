@@ -280,6 +280,227 @@ document.documentElement.setAttribute('data-bs-theme', prefersDark ? 'dark' : 'l
     </button>
   </div>
 
+  <!-- ════════════════════════════════════════════════
+       綜合應用案例：系統狀態監控儀表板
+       涵蓋：① 9 種語義色彩 ② text-* 文字色
+             ③ bg-* 背景色  ④ bg-opacity 透明度
+             ⑤ border-* 邊框色 ⑥ bg-gradient 漸層
+             ⑦ CSS 自訂屬性  ⑧ data-bs-theme 深色模式
+  ════════════════════════════════════════════════ -->
+  <h2 class="bs-section">綜合應用案例：系統狀態監控儀表板</h2>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>本案例涵蓋：</strong>
+    <ol class="mb-0">
+      <li>① <code>primary / secondary / success / danger / warning / info / light / dark / white</code> 9 種語義色彩作為服務狀態指示</li>
+      <li>② <code>text-*</code> 文字顏色工具類別（標題、說明、數值）</li>
+      <li>③ <code>bg-*</code> 背景顏色工具類別（卡片、徽章、標頭）</li>
+      <li>④ <code>bg-opacity-{10|25|50|75}</code> 背景透明度（層次感面板）</li>
+      <li>⑤ <code>border-*</code> 邊框顏色工具類別（左側狀態線）</li>
+      <li>⑥ <code>bg-gradient</code> 漸層背景（儀表板頂部標頭）</li>
+      <li>⑦ CSS 自訂屬性 <code>var(--bs-*)</code> 動態顏色</li>
+      <li>⑧ <code>data-bs-theme="dark"</code> 局部深色模式（深色側邊統計欄）</li>
+    </ol>
+  </div>
+
+<pre class="bs-code">&lt;!-- ⑥ bg-gradient 儀表板標頭 --&gt;
+&lt;div class="bg-dark bg-gradient text-white p-3"&gt;
+  &lt;h4 class="text-white mb-0"&gt;系統監控儀表板&lt;/h4&gt;
+&lt;/div&gt;
+
+&lt;div class="row g-3"&gt;
+  &lt;!-- ② ③ ⑤ 服務狀態卡片 — text-* + bg-opacity-10 + border-start --&gt;
+  &lt;div class="col-md-8"&gt;
+    &lt;div class="row g-2"&gt;
+      &lt;div class="col-6 col-lg-4"&gt;
+        &lt;div class="border-start border-success border-3 ps-3 py-2 bg-success bg-opacity-10 rounded-end"&gt;
+          &lt;div class="text-success fw-semibold small"&gt;● 正常運行&lt;/div&gt;
+          &lt;div class="fw-bold"&gt;API 伺服器&lt;/div&gt;
+          &lt;div class="text-body-secondary small"&gt;回應 42ms&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-6 col-lg-4"&gt;
+        &lt;div class="border-start border-warning border-3 ps-3 py-2 bg-warning bg-opacity-10 rounded-end"&gt;
+          &lt;div class="text-warning fw-semibold small"&gt;⚠ 效能警告&lt;/div&gt;
+          &lt;div class="fw-bold"&gt;資料庫&lt;/div&gt;
+          &lt;div class="text-body-secondary small"&gt;CPU 87%&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="col-6 col-lg-4"&gt;
+        &lt;div class="border-start border-danger border-3 ps-3 py-2 bg-danger bg-opacity-10 rounded-end"&gt;
+          &lt;div class="text-danger fw-semibold small"&gt;✕ 服務中斷&lt;/div&gt;
+          &lt;div class="fw-bold"&gt;郵件伺服器&lt;/div&gt;
+          &lt;div class="text-body-secondary small"&gt;連線逾時&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- ④ bg-opacity 透明度層次展示 —— 負載量分析 --&gt;
+    &lt;div class="mt-3 p-3 border rounded"&gt;
+      &lt;div class="text-secondary fw-bold small mb-2"&gt;當前負載分佈（bg-opacity 層次）&lt;/div&gt;
+      &lt;div class="bg-primary p-2 rounded mb-1 text-white small"&gt;100% — 核心服務 (bg-primary)&lt;/div&gt;
+      &lt;div class="bg-primary bg-opacity-75 p-2 rounded mb-1 text-white small"&gt;75% — 快取層 (bg-opacity-75)&lt;/div&gt;
+      &lt;div class="bg-primary bg-opacity-50 p-2 rounded mb-1 text-primary small"&gt;50% — 佇列服務 (bg-opacity-50)&lt;/div&gt;
+      &lt;div class="bg-primary bg-opacity-25 p-2 rounded mb-1 text-primary small"&gt;25% — 備援節點 (bg-opacity-25)&lt;/div&gt;
+      &lt;div class="bg-primary bg-opacity-10 p-2 rounded text-primary small"&gt;10% — 閒置資源 (bg-opacity-10)&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ⑧ data-bs-theme="dark" 深色統計側邊欄 --&gt;
+  &lt;div class="col-md-4" data-bs-theme="dark"&gt;
+    &lt;div class="bg-dark rounded p-3 h-100"&gt;
+      &lt;h6 class="text-info mb-3"&gt;今日統計&lt;/h6&gt;
+      &lt;div class="mb-2 d-flex justify-content-between"&gt;
+        &lt;span class="text-secondary small"&gt;總請求數&lt;/span&gt;
+        &lt;span class="text-white fw-bold"&gt;1,284,391&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="mb-2 d-flex justify-content-between"&gt;
+        &lt;span class="text-secondary small"&gt;成功率&lt;/span&gt;
+        &lt;span class="text-success fw-bold"&gt;99.2%&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="mb-2 d-flex justify-content-between"&gt;
+        &lt;span class="text-secondary small"&gt;錯誤數&lt;/span&gt;
+        &lt;span class="text-danger fw-bold"&gt;1,027&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="mb-3 d-flex justify-content-between"&gt;
+        &lt;span class="text-secondary small"&gt;警告事件&lt;/span&gt;
+        &lt;span class="text-warning fw-bold"&gt;43&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;!-- ⑦ CSS 自訂屬性 --&gt;
+      &lt;div class="border-top border-secondary pt-2 small"
+           style="color: var(--bs-info)"&gt;
+        更新於 10 秒前
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ① 底部：9 種語義色彩徽章 --&gt;
+&lt;div class="d-flex flex-wrap gap-2 mt-3"&gt;
+  &lt;span class="badge bg-primary"&gt;primary&lt;/span&gt;
+  &lt;span class="badge bg-secondary"&gt;secondary&lt;/span&gt;
+  &lt;span class="badge bg-success"&gt;success&lt;/span&gt;
+  &lt;span class="badge bg-danger"&gt;danger&lt;/span&gt;
+  &lt;span class="badge bg-warning text-dark"&gt;warning&lt;/span&gt;
+  &lt;span class="badge bg-info text-dark"&gt;info&lt;/span&gt;
+  &lt;span class="badge bg-light text-dark border"&gt;light&lt;/span&gt;
+  &lt;span class="badge bg-dark"&gt;dark&lt;/span&gt;
+  &lt;span class="badge bg-white text-dark border"&gt;white&lt;/span&gt;
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo">
+    <!-- ⑥ bg-gradient 儀表板標頭 -->
+    <div class="bg-dark bg-gradient text-white px-3 py-2 rounded-top d-flex align-items-center justify-content-between">
+      <h6 class="text-white mb-0"><i class="bi bi-activity me-2 text-info"></i>系統監控儀表板</h6>
+      <span class="badge bg-success bg-gradient"><i class="bi bi-circle-fill me-1" style="font-size:.5rem"></i>即時監控中</span>
+    </div>
+
+    <div class="row g-3 p-2 border border-top-0 rounded-bottom">
+      <!-- ② ③ ⑤ 服務狀態卡片 -->
+      <div class="col-md-8">
+        <div class="row g-2">
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-success border-3 ps-3 py-2 bg-success bg-opacity-10 rounded-end">
+              <div class="text-success fw-semibold" style="font-size:.75rem">● 正常運行</div>
+              <div class="fw-bold">API 伺服器</div>
+              <div class="text-body-secondary" style="font-size:.8rem">回應 42ms</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-warning border-3 ps-3 py-2 bg-warning bg-opacity-10 rounded-end">
+              <div class="text-warning fw-semibold" style="font-size:.75rem">⚠ 效能警告</div>
+              <div class="fw-bold">資料庫</div>
+              <div class="text-body-secondary" style="font-size:.8rem">CPU 87%</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-danger border-3 ps-3 py-2 bg-danger bg-opacity-10 rounded-end">
+              <div class="text-danger fw-semibold" style="font-size:.75rem">✕ 服務中斷</div>
+              <div class="fw-bold">郵件伺服器</div>
+              <div class="text-body-secondary" style="font-size:.8rem">連線逾時</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-info border-3 ps-3 py-2 bg-info bg-opacity-10 rounded-end">
+              <div class="text-info fw-semibold" style="font-size:.75rem">ℹ 維護中</div>
+              <div class="fw-bold">CDN 節點</div>
+              <div class="text-body-secondary" style="font-size:.8rem">計畫性停機</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-secondary border-3 ps-3 py-2 bg-secondary bg-opacity-10 rounded-end">
+              <div class="text-secondary fw-semibold" style="font-size:.75rem">— 未知</div>
+              <div class="fw-bold">備援節點</div>
+              <div class="text-body-secondary" style="font-size:.8rem">無回應</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-4">
+            <div class="border-start border-primary border-3 ps-3 py-2 bg-primary bg-opacity-10 rounded-end">
+              <div class="text-primary fw-semibold" style="font-size:.75rem">↑ 升級中</div>
+              <div class="fw-bold">Auth 服務</div>
+              <div class="text-body-secondary" style="font-size:.8rem">版本部署</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ④ bg-opacity 透明度層次 -->
+        <div class="mt-3 p-2 border rounded">
+          <div class="text-secondary fw-bold mb-2" style="font-size:.8rem">負載分佈（bg-opacity 層次）</div>
+          <div class="bg-primary p-1 rounded mb-1 text-white" style="font-size:.8rem">bg-primary — 核心服務</div>
+          <div class="bg-primary bg-opacity-75 p-1 rounded mb-1 text-white" style="font-size:.8rem">bg-opacity-75 — 快取層</div>
+          <div class="bg-primary bg-opacity-50 p-1 rounded mb-1 text-primary" style="font-size:.8rem">bg-opacity-50 — 佇列服務</div>
+          <div class="bg-primary bg-opacity-25 p-1 rounded mb-1 text-primary" style="font-size:.8rem">bg-opacity-25 — 備援節點</div>
+          <div class="bg-primary bg-opacity-10 p-1 rounded text-primary" style="font-size:.8rem">bg-opacity-10 — 閒置資源</div>
+        </div>
+      </div>
+
+      <!-- ⑧ data-bs-theme="dark" 深色統計側邊欄 -->
+      <div class="col-md-4" data-bs-theme="dark">
+        <div class="bg-dark rounded p-3 h-100">
+          <h6 class="text-info mb-3"><i class="bi bi-bar-chart-fill me-1"></i>今日統計</h6>
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <span class="text-secondary" style="font-size:.8rem">總請求數</span>
+            <span class="text-white fw-bold">1,284,391</span>
+          </div>
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <span class="text-secondary" style="font-size:.8rem">成功率</span>
+            <span class="text-success fw-bold">99.2%</span>
+          </div>
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <span class="text-secondary" style="font-size:.8rem">錯誤數</span>
+            <span class="text-danger fw-bold">1,027</span>
+          </div>
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <span class="text-secondary" style="font-size:.8rem">警告事件</span>
+            <span class="text-warning fw-bold">43</span>
+          </div>
+          <div class="mb-3 d-flex justify-content-between align-items-center">
+            <span class="text-secondary" style="font-size:.8rem">維護中</span>
+            <span class="text-info fw-bold">1</span>
+          </div>
+          <!-- ⑦ CSS 自訂屬性 var(--bs-info) -->
+          <div class="border-top border-secondary pt-2" style="font-size:.75rem; color: var(--bs-info)">
+            <i class="bi bi-arrow-clockwise me-1"></i>更新於 10 秒前
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ① 全部 9 種語義色彩徽章 -->
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <span class="badge bg-primary">primary</span>
+      <span class="badge bg-secondary">secondary</span>
+      <span class="badge bg-success">success</span>
+      <span class="badge bg-danger">danger</span>
+      <span class="badge bg-warning text-dark">warning</span>
+      <span class="badge bg-info text-dark">info</span>
+      <span class="badge bg-light text-dark border">light</span>
+      <span class="badge bg-dark">dark</span>
+      <span class="badge bg-white text-dark border">white</span>
+    </div>
+  </div>
+  <div class="bs-demo-label">案例：系統狀態監控儀表板（涵蓋 9 種語義色彩、text-*/bg-*/border-* 工具、bg-opacity、bg-gradient、CSS 自訂屬性、dark mode）</div>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="04-typography.html" class="btn btn-outline-secondary btn-sm">← 文字排版</a>
     <a href="06-buttons-forms.html" class="btn btn-primary btn-sm">按鈕與表單 →</a>

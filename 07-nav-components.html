@@ -292,6 +292,252 @@
     </nav>
   </div>
 
+  <!-- ════════════════════════════════════════════════
+       綜合應用案例：旅遊訂房網站
+       涵蓋：① 響應式 Navbar + 下拉選單
+             ② Nav Tabs（房型展示切換）
+             ③ Nav Pills（地點篩選）
+             ④ 麵包屑（Breadcrumb）
+             ⑤ 分頁（Pagination）
+  ════════════════════════════════════════════════ -->
+  <h2 class="bs-section">綜合應用案例：旅遊訂房網站</h2>
+
+  <div class="bs-callout bs-callout-note">
+    <strong>本案例涵蓋：</strong>
+    <ol class="mb-0">
+      <li>① 響應式 <code>navbar navbar-expand-lg</code>，含品牌、漢堡按鈕、<code>dropdown</code> 下拉選單與右側 CTA 按鈕</li>
+      <li>② <code>nav nav-tabs</code> 切換「全部、海島、山岳、城市」四種房型內容（<code>tab-content / tab-pane</code>）</li>
+      <li>③ <code>nav nav-pills</code> 作為地點快速篩選標籤</li>
+      <li>④ <code>breadcrumb</code> 麵包屑顯示當前瀏覽路徑</li>
+      <li>⑤ <code>pagination</code> 底部分頁導覽（含上下頁、disabled 與 active 狀態）</li>
+    </ol>
+  </div>
+
+<pre class="bs-code">&lt;!-- ① 響應式 Navbar + dropdown --&gt;
+&lt;nav class="navbar navbar-expand-lg navbar-dark bg-primary"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand fw-bold" href="#"&gt;
+      &lt;i class="bi bi-airplane-fill me-1"&gt;&lt;/i&gt;TravelGo
+    &lt;/a&gt;
+    &lt;button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#travelNav"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="travelNav"&gt;
+      &lt;ul class="navbar-nav me-auto"&gt;
+        &lt;li class="nav-item"&gt;
+          &lt;a class="nav-link active" href="#"&gt;首頁&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item dropdown"&gt;
+          &lt;a class="nav-link dropdown-toggle" role="button"
+             data-bs-toggle="dropdown"&gt;目的地&lt;/a&gt;
+          &lt;ul class="dropdown-menu"&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;國內旅遊&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;日本&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;東南亞&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;hr class="dropdown-divider"&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;所有目的地&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;特惠方案&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;a href="#" class="btn btn-light btn-sm"&gt;登入 / 註冊&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class="container mt-3"&gt;
+
+  &lt;!-- ④ Breadcrumb --&gt;
+  &lt;nav aria-label="breadcrumb"&gt;
+    &lt;ol class="breadcrumb"&gt;
+      &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;首頁&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;住宿&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="breadcrumb-item active"&gt;精選旅館&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- ③ Nav Pills — 地點篩選 --&gt;
+  &lt;ul class="nav nav-pills gap-1 mb-3"&gt;
+    &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;全部地區&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;台北&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;台中&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;花蓮&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;墾丁&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;!-- ② Nav Tabs — 房型切換 --&gt;
+  &lt;ul class="nav nav-tabs" role="tablist"&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tAll"&gt;
+        全部
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tIsland"&gt;
+        🏝 海島
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tMountain"&gt;
+        ⛰ 山岳
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;button class="nav-link" data-bs-toggle="tab" data-bs-target="#tCity"&gt;
+        🏙 城市
+      &lt;/button&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="tab-content border border-top-0 p-3 rounded-bottom mb-3"&gt;
+    &lt;div class="tab-pane fade show active" id="tAll"&gt;
+      顯示全部類型旅館（3 間海島 + 2 間山岳 + 5 間城市）...
+    &lt;/div&gt;
+    &lt;div class="tab-pane fade" id="tIsland"&gt;
+      🏝 墾丁珊瑚灣度假村、蘭嶼藍色海洋小屋...
+    &lt;/div&gt;
+    &lt;div class="tab-pane fade" id="tMountain"&gt;
+      ⛰ 合歡山雲海民宿、梨山楓葉假期...
+    &lt;/div&gt;
+    &lt;div class="tab-pane fade" id="tCity"&gt;
+      🏙 台北 101 景觀飯店、台中時尚旅店...
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ⑤ Pagination --&gt;
+  &lt;nav aria-label="住宿分頁"&gt;
+    &lt;ul class="pagination justify-content-center"&gt;
+      &lt;li class="page-item disabled"&gt;
+        &lt;a class="page-link"&gt;« 上一頁&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class="page-item active"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;
+        &lt;a class="page-link" href="#"&gt;下一頁 »&lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+&lt;/div&gt;</pre>
+
+  <div class="bs-demo p-0 overflow-hidden">
+    <!-- ① 響應式 Navbar + dropdown -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#"><i class="bi bi-airplane-fill me-1"></i>TravelGo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoTravelNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="demoTravelNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">首頁</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">目的地</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt me-1"></i>國內旅遊</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt me-1"></i>日本</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt me-1"></i>東南亞</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">所有目的地</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">特惠方案</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">我的訂單</a></li>
+          </ul>
+          <a href="#" class="btn btn-light btn-sm"><i class="bi bi-person-circle me-1"></i>登入 / 註冊</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="p-3">
+      <!-- ④ Breadcrumb -->
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">首頁</a></li>
+          <li class="breadcrumb-item"><a href="#">住宿</a></li>
+          <li class="breadcrumb-item active">精選旅館</li>
+        </ol>
+      </nav>
+
+      <!-- ③ Nav Pills — 地點篩選 -->
+      <div class="mb-2 small text-secondary fw-bold">地區篩選：</div>
+      <ul class="nav nav-pills gap-1 mb-3 flex-wrap">
+        <li class="nav-item"><a class="nav-link active py-1 px-3" href="#">全部地區</a></li>
+        <li class="nav-item"><a class="nav-link py-1 px-3" href="#">台北</a></li>
+        <li class="nav-item"><a class="nav-link py-1 px-3" href="#">台中</a></li>
+        <li class="nav-item"><a class="nav-link py-1 px-3" href="#">花蓮</a></li>
+        <li class="nav-item"><a class="nav-link py-1 px-3" href="#">墾丁</a></li>
+        <li class="nav-item"><a class="nav-link py-1 px-3" href="#">離島</a></li>
+      </ul>
+
+      <!-- ② Nav Tabs — 房型切換 -->
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#travelAll">全部</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#travelIsland">🏝 海島</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#travelMountain">⛰ 山岳</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#travelCity">🏙 城市</button>
+        </li>
+      </ul>
+      <div class="tab-content border border-top-0 p-3 rounded-bottom mb-3">
+        <div class="tab-pane fade show active" id="travelAll">
+          <div class="row g-2">
+            <div class="col-sm-4">
+              <div class="border rounded p-2 small">
+                <div class="fw-bold">🏝 墾丁珊瑚灣度假村</div>
+                <div class="text-warning">★★★★★</div>
+                <div class="text-primary fw-bold">NT$ 4,800 / 晚</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="border rounded p-2 small">
+                <div class="fw-bold">⛰ 合歡山雲海民宿</div>
+                <div class="text-warning">★★★★☆</div>
+                <div class="text-primary fw-bold">NT$ 2,600 / 晚</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="border rounded p-2 small">
+                <div class="fw-bold">🏙 台北 101 景觀飯店</div>
+                <div class="text-warning">★★★★★</div>
+                <div class="text-primary fw-bold">NT$ 8,500 / 晚</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="travelIsland">
+          🏝 <strong>墾丁珊瑚灣度假村</strong>、<strong>蘭嶼藍色海洋小屋</strong>、<strong>小琉球珊瑚礁民宿</strong>
+        </div>
+        <div class="tab-pane fade" id="travelMountain">
+          ⛰ <strong>合歡山雲海民宿</strong>、<strong>梨山楓葉假期</strong>、<strong>阿里山日出山莊</strong>
+        </div>
+        <div class="tab-pane fade" id="travelCity">
+          🏙 <strong>台北 101 景觀飯店</strong>、<strong>台中時尚旅店</strong>、<strong>高雄港邊精品旅館</strong>
+        </div>
+      </div>
+
+      <!-- ⑤ Pagination -->
+      <nav aria-label="住宿分頁">
+        <ul class="pagination justify-content-center mb-0">
+          <li class="page-item disabled"><a class="page-link">« 上一頁</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">4</a></li>
+          <li class="page-item"><a class="page-link" href="#">下一頁 »</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="bs-demo-label">案例：旅遊訂房網站（涵蓋響應式 Navbar + dropdown、Nav Tabs 房型切換、Nav Pills 地點篩選、Breadcrumb 麵包屑、Pagination 分頁）</div>
+
   <div class="bs-prev-next d-flex justify-content-between">
     <a href="06-buttons-forms.html" class="btn btn-outline-secondary btn-sm">← 按鈕與表單</a>
     <a href="08-content-components.html" class="btn btn-primary btn-sm">內容元件 →</a>
